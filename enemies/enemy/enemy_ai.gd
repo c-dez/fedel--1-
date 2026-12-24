@@ -23,10 +23,16 @@ var player: Node3D = null
 var attack_timer := 0.
 
 @onready var detection_area: Area3D = $DetectionArea
-@onready var muzzle: Marker3D = $Muzzle
+@onready var muzzle: Node3D = $Muzzle
 var gravity: float = ProjectSettings.get_setting(
     "physics/3d/default_gravity"
 )
+
+
+@export var projectile_scene:PackedScene
+@export var projectile_speed:= 25
+
+@export var projectile_damage := 1
 
 func _ready() -> void:
 	detection_area.body_entered.connect(_on_body_entered)
@@ -46,6 +52,7 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 
+
 	var distance := global_position.distance_squared_to(
 		player.global_position
 	)
@@ -63,12 +70,15 @@ func _physics_process(delta: float) -> void:
 			
 	move_and_slide()
 
+	if Engine.get_physics_frames() % 30 ==0:
+		print(global_position.distance_to(player.global_position))
+		# print(current_state)
 
 func chase_player() -> void:
 	var direction := player.global_position - global_position
 
 	direction.y = 0.
-	direction.normalized()
+	direction = direction.normalized()
 
 	velocity.x = direction.x * move_speed
 	velocity.z = direction.z * move_speed
@@ -77,9 +87,11 @@ func chase_player() -> void:
 
 
 func attack_player(delta: float) -> void:
-	var distance := global_position.distance_squared_to(
-		player.global_position
-	)
+	# var distance:= Vector3.ZERO
+	# if Engine.get_physics_frames() % 4 != 0:
+	# 	return
+
+	var distance := global_position.distance_to(player.global_position)
 
 	var direction := player.global_position - global_position
 	direction.y = 0.0
@@ -109,15 +121,39 @@ func attack_player(delta: float) -> void:
 
 
 func face_player() -> void:
-	var target := player.global_position
-	target.y = global_position.y
+	if Engine.get_physics_frames() % 30 ==0:
+		var target := player.global_position
+		target.y = global_position.y
 
-	look_at(target, Vector3.UP)
+		look_at(target, Vector3.UP)
+		var player_pos := player.global_position
+		muzzle.look_at(
+			Vector3(
+				player_pos.x,
+				player_pos.y + 1.,
+				player_pos.z
+			),
+		Vector3.UP)
+
 
 
 func shoot() -> void:
-	print('enemy shoots')
+	# print('enemy shoots')
 	#sistema de proyectiles
+	if player == null or not is_instance_valid(player):
+		return
+	
+	var p :BaseProjectile= projectile_scene.instantiate()
+	var enemy_attacks_layer = 32
+	p.collision_layer = enemy_attacks_layer
+
+	muzzle.add_child(p)
+	
+	p.launch(-muzzle.global_transform.basis.z)
+	p.damage = projectile_damage
+	p.speed = projectile_speed
+	p.gravity_strenght = 0.
+	
 
 func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group('player'):

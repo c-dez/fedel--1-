@@ -11,7 +11,7 @@ signal projectile_expired
 @export var lifetime: float = 5.0
 
 @export_group('physics')
-@export var use_gravity: bool = true
+# @export var use_gravity: bool = true
 @export var gravity_strenght: float = 10.0
 @export var initial_vertical_velocity: float = 0.0
 
@@ -20,6 +20,7 @@ var shooter: Node = null
 var launched: bool = false
 # particles
 const TERRAIN_IMPACT: PackedScene = preload('res://projectiles/particles/terrain/terrain_impact.tscn')
+
 const IMPACT_WAVE :PackedScene =  preload('res://projectiles/particles/terrain/ground_impact_wave.tscn')
 
 # var collision_mask = 

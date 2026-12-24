@@ -57,8 +57,9 @@ func rock_attack() -> void:
 
 	var l: BaseProjectile = base.instantiate()
 	var r: BaseProjectile = base.instantiate()
-	l.collision_layer = 16
-	r.collision_layer = 16
+	var player_attacks_layer = 16
+	l.collision_layer = player_attacks_layer
+	r.collision_layer = player_attacks_layer
 
 	%L_Muzzle.add_child(l)
 	%R_Muzzle.add_child(r)
