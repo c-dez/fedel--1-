@@ -29,10 +29,15 @@ var gravity: float = ProjectSettings.get_setting(
 )
 
 
-@export var projectile_scene:PackedScene
-@export var projectile_speed:= 25
+@export var projectile_scene: PackedScene
+@export var projectile_speed := 25
 
 @export var projectile_damage := 1
+
+
+@onready var nav: NavigationAgent3D = $NavigationAgent3D
+
+@onready var vision: ShapeCast3D = $Muzzle/Vision
 
 func _ready() -> void:
 	detection_area.body_entered.connect(_on_body_entered)
@@ -53,14 +58,17 @@ func _physics_process(delta: float) -> void:
 		return
 
 
-	var distance := global_position.distance_squared_to(
+	var distance := global_position.distance_to(
 		player.global_position
 	)
 
 	if distance > attack_range:
 		current_state = EnemyState.chase
-	else:
+	# elif can_see_player():
+	elif vision.can_see_player:
 		current_state = EnemyState.attack
+	else:
+		current_state = EnemyState.chase
 
 	match current_state:
 		EnemyState.chase:
@@ -70,14 +78,28 @@ func _physics_process(delta: float) -> void:
 			
 	move_and_slide()
 
-	if Engine.get_physics_frames() % 30 ==0:
-		print(global_position.distance_to(player.global_position))
+	# DEBUG
+	# if Engine.get_physics_frames() % 30 ==0:
+	# 	print(global_position.distance_to(player.global_position))
 		# print(current_state)
 
-func chase_player() -> void:
-	var direction := player.global_position - global_position
+#
 
-	direction.y = 0.
+
+func chase_player() -> void:
+	# var direction := player.global_position - global_position
+	# direction.y = 0.
+	# direction = direction.normalized()
+	# velocity.x = direction.x * move_speed
+	# velocity.z = direction.z * move_speed
+	if Engine.get_physics_frames() % 4 == 0:
+	# 	return
+		nav.target_position = player.global_position
+
+	var next_pos = nav.get_next_path_position()
+
+	var direction = next_pos - global_position
+	direction.y = 0.0
 	direction = direction.normalized()
 
 	velocity.x = direction.x * move_speed
@@ -87,10 +109,6 @@ func chase_player() -> void:
 
 
 func attack_player(delta: float) -> void:
-	# var distance:= Vector3.ZERO
-	# if Engine.get_physics_frames() % 4 != 0:
-	# 	return
-
 	var distance := global_position.distance_to(player.global_position)
 
 	var direction := player.global_position - global_position
@@ -104,14 +122,14 @@ func attack_player(delta: float) -> void:
 
 	# se4 hacerca si esta demasiado lejos
 	elif distance > prefered_distance:
-		velocity.x = direction.x * move_speed
-		velocity.z = direction.z * move_speed
-
+		# velocity.x = direction.x * move_speed
+		# velocity.z = direction.z * move_speed
+		chase_player()
 	else:
 		velocity.x = 0.
 		velocity.z = 0.
 
-	face_player()
+		face_player()
 
 	attack_timer -= delta
 
@@ -121,29 +139,28 @@ func attack_player(delta: float) -> void:
 
 
 func face_player() -> void:
-	if Engine.get_physics_frames() % 30 ==0:
-		var target := player.global_position
-		target.y = global_position.y
+	# if Engine.get_physics_frames() % 30 !=0:
+	# 	return
+	var target := player.global_position
+	target.y = global_position.y
 
-		look_at(target, Vector3.UP)
-		var player_pos := player.global_position
-		muzzle.look_at(
-			Vector3(
-				player_pos.x,
-				player_pos.y + 1.,
-				player_pos.z
-			),
-		Vector3.UP)
-
+	look_at(target, Vector3.UP)
+	var player_pos := player.global_position
+	muzzle.look_at(
+		Vector3(
+			player_pos.x,
+			player_pos.y + 1.,
+			player_pos.z
+		),
+	Vector3.UP)
 
 
 func shoot() -> void:
-	# print('enemy shoots')
 	#sistema de proyectiles
 	if player == null or not is_instance_valid(player):
 		return
 	
-	var p :BaseProjectile= projectile_scene.instantiate()
+	var p: BaseProjectile = projectile_scene.instantiate()
 	var enemy_attacks_layer = 32
 	p.collision_layer = enemy_attacks_layer
 
@@ -160,6 +177,6 @@ func _on_body_entered(body: Node3D) -> void:
 		player = body
 
 
-func _on_body_exited(body:Node3D)->void:
+func _on_body_exited(body: Node3D) -> void:
 	if body == player:
 		player = null

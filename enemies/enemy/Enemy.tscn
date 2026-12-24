@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cg6bsj82yaat8" path="res://enemies/enemy/enemy_ai.gd" id="1_61s3f"]
 [ext_resource type="PackedScene" uid="uid://dc1xpxir26d7t" path="res://projectiles/base_projectile/base_projectile.tscn" id="2_8tnym"]
+[ext_resource type="Script" uid="uid://dmcorwosfqwqb" path="res://enemies/enemy/vision.gd" id="3_la8w7"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_ktebk"]
 
@@ -17,13 +18,15 @@ size = Vector3(1, 0.35113525, 0.44030762)
 [sub_resource type="SphereShape3D" id="SphereShape3D_ktebk"]
 radius = 50.0
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_latbv"]
+
 [node name="Enemy" type="CharacterBody3D" unique_id=2037530835 groups=["enemy"]]
 collision_layer = 4
 collision_mask = 19
 script = ExtResource("1_61s3f")
 prefered_distance = 50.0
 min_distance = 2.0
-attack_range = 500.0
+attack_range = 20.0
 fire_rate = 0.5
 projectile_scene = ExtResource("2_8tnym")
 
@@ -40,6 +43,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_8tnym")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1692102437]
+debug_enabled = true
 
 [node name="DetectionArea" type="Area3D" parent="." unique_id=1761583008]
 collision_layer = 0
@@ -52,3 +56,10 @@ shape = SubResource("SphereShape3D_ktebk")
 
 [node name="Muzzle" type="Node3D" parent="." unique_id=1071244603]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.06, -1.215)
+
+[node name="Vision" type="ShapeCast3D" parent="Muzzle" unique_id=473240067]
+shape = SubResource("SphereShape3D_latbv")
+target_position = Vector3(0, 0, -50)
+max_results = 2
+collision_mask = 3
+script = ExtResource("3_la8w7")
