@@ -5,22 +5,18 @@ var can_see_player: bool = false
 
 
 func _physics_process(_delta: float) -> void:
-	# print(_can_see_player())
 	if Engine.get_physics_frames() % 30 == 0:
-		can_see_player = _can_see_player()
+		set_can_see_player()
 
 
-func _can_see_player() -> bool:
-	var result: bool
-
+func set_can_see_player() -> void:
 	if not is_colliding():
-		return false
+		can_see_player = false
+		return
 		
 	var target: Node3D = get_collider(0)
 
 	if target.is_in_group('player'):
-		result = true
+		can_see_player = true
 	else:
-		result = false
-
-	return result
+		can_see_player = false

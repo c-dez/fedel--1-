@@ -24,7 +24,7 @@ var attack_timer := 0.
 
 @onready var detection_area: Area3D = $DetectionArea
 @onready var muzzle: Node3D = $Muzzle
-var gravity: float = ProjectSettings.get_setting(
+var _gravity: float = ProjectSettings.get_setting(
     "physics/3d/default_gravity"
 )
 
@@ -45,11 +45,9 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if not is_on_floor():
-		velocity.y -= gravity * delta
-	else:
-		velocity.y = 0.
+	gravity(delta)
 
+	# Idle
 	if player == null or not is_instance_valid(player):
 		current_state = EnemyState.idle
 		velocity.x = 0.
@@ -57,14 +55,12 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 
-
 	var distance := global_position.distance_to(
 		player.global_position
 	)
 
 	if distance > attack_range:
 		current_state = EnemyState.chase
-	# elif can_see_player():
 	elif vision.can_see_player:
 		current_state = EnemyState.attack
 	else:
@@ -78,32 +74,20 @@ func _physics_process(delta: float) -> void:
 			
 	move_and_slide()
 
-	# DEBUG
-	# if Engine.get_physics_frames() % 30 ==0:
-	# 	print(global_position.distance_to(player.global_position))
-		# print(current_state)
-
-#
-
-
+	
 func chase_player() -> void:
-	# var direction := player.global_position - global_position
-	# direction.y = 0.
-	# direction = direction.normalized()
-	# velocity.x = direction.x * move_speed
-	# velocity.z = direction.z * move_speed
 	if Engine.get_physics_frames() % 4 == 0:
 	# 	return
 		nav.target_position = player.global_position
 
-	var next_pos = nav.get_next_path_position()
+		var next_pos = nav.get_next_path_position()
 
-	var direction = next_pos - global_position
-	direction.y = 0.0
-	direction = direction.normalized()
+		var direction = next_pos - global_position
+		direction.y = 0.0
+		direction = direction.normalized()
 
-	velocity.x = direction.x * move_speed
-	velocity.z = direction.z * move_speed
+		velocity.x = direction.x * move_speed
+		velocity.z = direction.z * move_speed
 
 	face_player()
 
@@ -180,3 +164,9 @@ func _on_body_entered(body: Node3D) -> void:
 func _on_body_exited(body: Node3D) -> void:
 	if body == player:
 		player = null
+
+func gravity(delta:float)->void:
+	if not is_on_floor():
+		velocity.y -= _gravity * delta
+	else:
+		velocity.y = 0.

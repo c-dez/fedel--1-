@@ -62,6 +62,8 @@ func launch(
 
 	
 func _on_body_entered(body: Node3D) -> void:
+	if body == shooter:
+		return
 	if body.is_in_group('enemy'):
 		print('body entered: ', body.name)
 		spawn_terrain_impact()

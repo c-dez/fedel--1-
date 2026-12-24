@@ -32,9 +32,9 @@ func shoot_attack() -> void:
 		var f: BaseProjectile = base.instantiate()
 		
 		f.collision_layer = 16
-
+		# f.shooter = self
 		muzzle.add_child(f)
-		f.launch(-muzzle.global_transform.basis.z)
+		f.launch(-muzzle.global_transform.basis.z, owner)
 	
 	
 func shoot_triple_attack() -> void:

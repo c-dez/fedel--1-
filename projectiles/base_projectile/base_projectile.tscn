@@ -4,7 +4,13 @@
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_cxumd"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_la8w7"]
+emission_enabled = true
+emission = Color(0.6700198, 0.17467824, 0.5295271, 1)
+emission_energy_multiplier = 2.52
+
 [sub_resource type="SphereMesh" id="SphereMesh_ktebk"]
+material = SubResource("StandardMaterial3D_la8w7")
 
 [node name="BaseProjectile" type="Area3D" unique_id=2069706264]
 collision_layer = 48
