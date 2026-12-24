@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cku6w5uqpwy84"]
+
+[ext_resource type="Script" uid="uid://d3r7h310wxitd" path="res://projectiles/particles/terrain/ground_impact_wave.gd" id="1_4pjnd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_latbv"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.8899362, 0.7193995, 0.22220048, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_ktebk"]
+material = SubResource("StandardMaterial3D_latbv")
+inner_radius = 0.25
+outer_radius = 0.4
+rings = 6
+ring_segments = 3
+
+[node name="GroundImpactWave" type="Node3D" unique_id=292385435]
+script = ExtResource("1_4pjnd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1541758871]
+mesh = SubResource("TorusMesh_ktebk")

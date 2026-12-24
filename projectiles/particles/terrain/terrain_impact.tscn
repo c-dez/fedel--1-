@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://0n60nnfsjmxm"]
+
+[ext_resource type="Script" uid="uid://damn8h8q4sa54" path="res://projectiles/particles/terrain/terrain_impact.gd" id="1_idhfs"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_latbv"]
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 2.0
+initial_velocity_max = 5.0
+scale_min = 0.04
+scale_max = 0.19999999
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_idhfs"]
+albedo_color = Color(0.13071978, 0.56064117, 0.4859532, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_ktebk"]
+material = SubResource("StandardMaterial3D_idhfs")
+
+[node name="TerrainImpact" type="Node3D" unique_id=1873220639]
+script = ExtResource("1_idhfs")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1058464634]
+emitting = false
+lifetime = 0.2
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_latbv")
+draw_pass_1 = SubResource("SphereMesh_ktebk")

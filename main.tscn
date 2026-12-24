@@ -1,0 +1,375 @@
+[gd_scene format=3 uid="uid://b4vhyvdcfahvc"]
+
+[ext_resource type="PackedScene" uid="uid://13b1puvx8g06" path="res://water/v3/water.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://bpplupp6kx8ye" path="res://Player/player.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://dhid15nxhsuop" path="res://test/test_turret/test_turret.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://b2g164kbbaxio" path="res://enemies/enemy/Enemy.tscn" id="4_1bvp3"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_0xm2m"]
+sky_material = SubResource("ProceduralSkyMaterial_ig7tw")
+
+[sub_resource type="Environment" id="Environment_h2yge"]
+background_mode = 2
+sky = SubResource("Sky_0xm2m")
+glow_enabled = true
+fog_aerial_perspective = 0.32
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ktebk"]
+albedo_color = Color(0.24477637, 0.2447764, 0.24477637, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_latbv"]
+albedo_color = Color(1, 0.3372549, 0.41568628, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ktebk"]
+material = SubResource("StandardMaterial3D_latbv")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ig7tw"]
+
+[node name="Main" type="Node3D" unique_id=76870631]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1007501699]
+environment = SubResource("Environment_h2yge")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1174734398]
+transform = Transform3D(0.9970335, 0.019068055, -0.07457011, -0.010065762, 0.9928091, 0.11928423, 0.0763084, -0.11817976, 0.99005586, -26.81977, 0, 22.57639)
+light_color = Color(0.7882353, 0.22352941, 0.19215687, 1)
+shadow_enabled = true
+
+[node name="Floor" type="CSGBox3D" parent="." unique_id=1970355650 groups=["terrain"]]
+use_collision = true
+size = Vector3(1000, 1, 1000)
+material = SubResource("StandardMaterial3D_ktebk")
+metadata/_edit_lock_ = true
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1550364199 groups=["terrain"]]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=340019559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.31977, 1, -11)
+size = Vector3(10, 1, 1)
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1253716809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4186096, 11.14413, -6.164645)
+size = Vector3(10, 1, 1)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1055767034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.276575, 4.669861, -11)
+size = Vector3(10, 8.339722, 1)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=783839147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3747807, 4.669861, 34.326744)
+size = Vector3(5.803589, 8.339722, 9.475098)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="CSGCombiner3D" unique_id=816970853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3747807, 4.669861, 18.092392)
+size = Vector3(5.803589, 8.339722, 9.475098)
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2027110723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8302994, 4.669861, 18.092392)
+size = Vector3(5.803589, 8.339722, 9.475098)
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="CSGCombiner3D" unique_id=523105631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.097368, 4.669861, 4.797659)
+size = Vector3(5.803589, 8.339722, 9.475098)
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1267851480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.097368, 4.669861, 20.667065)
+size = Vector3(5.803589, 8.339722, 9.475098)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1071275697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.964655, 6.2664347, 34.326744)
+size = Vector3(16.983337, 1.4110718, 9.475098)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D" unique_id=941993039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.832355, 1.2740335, 34.326744)
+size = Vector3(6.152313, 1.4110718, 9.475098)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1557275433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.832355, 2.0684977, 18.924824)
+size = Vector3(6.152313, 3, 9.475098)
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1810796770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.676712, 2.0684977, 3.5949879)
+size = Vector3(6.152313, 3, 9.475098)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1813756380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.699612, 2.5684977, 18.924824)
+size = Vector3(6.152313, 4, 9.475098)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1536348255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.832355, 2.0684977, 47.566376)
+size = Vector3(6.152313, 3, 9.475098)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1583396166]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.019405, 3.0684977, 47.566376)
+size = Vector3(6.152313, 5, 9.475098)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="CSGCombiner3D" unique_id=799439287]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.76213, 11.617753, 51.824783)
+size = Vector3(6.152313, 22.09851, 9.475098)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="CSGCombiner3D" unique_id=22288382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5096588, 11.617753, 48.519905)
+size = Vector3(6.152313, 22.09851, 9.475098)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1725884500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.272079, 3.8931742, 50.707966)
+size = Vector3(6.152313, 6.649353, 9.475098)
+
+[node name="Dummy" type="CharacterBody3D" parent="." unique_id=662741425 groups=["enemy"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.733295, 1.650886, -8.092065)
+collision_layer = 5
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Dummy" unique_id=1283465478]
+mesh = SubResource("CapsuleMesh_ktebk")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Dummy" unique_id=1560868982]
+shape = SubResource("CapsuleShape3D_ig7tw")
+metadata/_edit_lock_ = true
+
+[node name="Dummy2" type="CharacterBody3D" parent="." unique_id=1718476392 groups=["enemy"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.437466, 1.5060787, -1.7329073)
+collision_layer = 5
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Dummy2" unique_id=9088589]
+mesh = SubResource("CapsuleMesh_ktebk")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Dummy2" unique_id=844838968]
+shape = SubResource("CapsuleShape3D_ig7tw")
+metadata/_edit_lock_ = true
+
+[node name="Dummy3" type="CharacterBody3D" parent="." unique_id=594801272 groups=["enemy"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.299511, 1.5060787, 5.6118903)
+collision_layer = 5
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Dummy3" unique_id=696462195]
+mesh = SubResource("CapsuleMesh_ktebk")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Dummy3" unique_id=1126936589]
+shape = SubResource("CapsuleShape3D_ig7tw")
+metadata/_edit_lock_ = true
+
+[node name="Dummy4" type="CharacterBody3D" parent="." unique_id=2112535635 groups=["enemy"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.93161, 6.5685015, 47.389244)
+collision_layer = 5
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Dummy4" unique_id=1775984542]
+mesh = SubResource("CapsuleMesh_ktebk")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Dummy4" unique_id=2003341173]
+shape = SubResource("CapsuleShape3D_ig7tw")
+metadata/_edit_lock_ = true
+
+[node name="WatarContainer" type="Node3D" parent="." unique_id=1322133816]
+
+[node name="Water37" parent="WatarContainer" unique_id=1277935538 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.920876, 3.7929058, 164.61078)
+
+[node name="Water38" parent="WatarContainer" unique_id=1724615409 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95.21905, 3.7929058, 184.54726)
+
+[node name="Water39" parent="WatarContainer" unique_id=2044391487 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.920876, 3.7929058, 184.54726)
+
+[node name="Water40" parent="WatarContainer" unique_id=1122035359 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95.21905, 3.7929058, 203.9649)
+
+[node name="Water41" parent="WatarContainer" unique_id=805975987 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.920876, 3.7929058, 203.9649)
+
+[node name="Water42" parent="WatarContainer" unique_id=447160341 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.788643, 3.7929058, 145.19315)
+
+[node name="Water43" parent="WatarContainer" unique_id=2045949982 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.49047, 3.7929058, 145.19315)
+
+[node name="Water44" parent="WatarContainer" unique_id=338881821 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.788643, 3.7929058, 164.61078)
+
+[node name="Water45" parent="WatarContainer" unique_id=1329190853 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.49047, 3.7929058, 164.61078)
+
+[node name="Water46" parent="WatarContainer" unique_id=889758958 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.788643, 3.7929058, 184.54726)
+
+[node name="Water47" parent="WatarContainer" unique_id=460313109 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.49047, 3.7929058, 184.54726)
+
+[node name="Water48" parent="WatarContainer" unique_id=2092018509 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.788643, 3.7929058, 203.9649)
+
+[node name="Water49" parent="WatarContainer" unique_id=2077703057 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.49047, 3.7929058, 203.9649)
+
+[node name="Water50" parent="WatarContainer" unique_id=1504413994 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.266891, 3.7929058, 145.19315)
+
+[node name="Water51" parent="WatarContainer" unique_id=444041147 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9687195, 3.7929058, 145.19315)
+
+[node name="Water52" parent="WatarContainer" unique_id=1827942293 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.266891, 3.7929058, 164.61078)
+
+[node name="Water53" parent="WatarContainer" unique_id=492520927 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9687195, 3.7929058, 164.61078)
+
+[node name="Water54" parent="WatarContainer" unique_id=1539921142 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.266891, 3.7929058, 184.54726)
+
+[node name="Water55" parent="WatarContainer" unique_id=1039620074 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9687195, 3.7929058, 184.54726)
+
+[node name="Water56" parent="WatarContainer" unique_id=1547793543 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.266891, 3.7929058, 203.9649)
+
+[node name="Water57" parent="WatarContainer" unique_id=2111891351 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9687195, 3.7929058, 203.9649)
+
+[node name="Water58" parent="WatarContainer" unique_id=1428579822 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.163513, 3.7929058, 145.19315)
+
+[node name="Water59" parent="WatarContainer" unique_id=1702510449 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.461685, 3.7929058, 145.19315)
+
+[node name="Water60" parent="WatarContainer" unique_id=2075362348 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.163513, 3.7929058, 164.61078)
+
+[node name="Water61" parent="WatarContainer" unique_id=1651424921 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.461685, 3.7929058, 164.61078)
+
+[node name="Water62" parent="WatarContainer" unique_id=1754356843 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.163513, 3.7929058, 184.54726)
+
+[node name="Water63" parent="WatarContainer" unique_id=1556943747 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.461685, 3.7929058, 184.54726)
+
+[node name="Water64" parent="WatarContainer" unique_id=776122094 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.163513, 3.7929058, 203.9649)
+
+[node name="Water65" parent="WatarContainer" unique_id=844015502 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.461685, 3.7929058, 203.9649)
+
+[node name="Water6" parent="WatarContainer" unique_id=810342882 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.502586, 3.7929058, 108.51976)
+
+[node name="Water7" parent="WatarContainer" unique_id=148834698 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20441437, 3.7929058, 108.51976)
+
+[node name="Water8" parent="WatarContainer" unique_id=1580085704 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.502586, 3.7929058, 127.9374)
+
+[node name="Water9" parent="WatarContainer" unique_id=750140752 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20441437, 3.7929058, 127.9374)
+
+[node name="Water10" parent="WatarContainer" unique_id=1575912429 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.927818, 3.7929058, 69.16564)
+
+[node name="Water11" parent="WatarContainer" unique_id=1921460630 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.22599, 3.7929058, 69.16564)
+
+[node name="Water12" parent="WatarContainer" unique_id=423678425 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.927818, 3.7929058, 88.58328)
+
+[node name="Water13" parent="WatarContainer" unique_id=947784974 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.22599, 3.7929058, 88.58328)
+
+[node name="Water14" parent="WatarContainer" unique_id=1060527246 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.927818, 3.7929058, 108.51976)
+
+[node name="Water15" parent="WatarContainer" unique_id=1082464987 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.22599, 3.7929058, 108.51976)
+
+[node name="Water16" parent="WatarContainer" unique_id=1546194738 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.927818, 3.7929058, 127.9374)
+
+[node name="Water17" parent="WatarContainer" unique_id=439374994 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.22599, 3.7929058, 127.9374)
+
+[node name="Water18" parent="WatarContainer" unique_id=1315270243 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95.21905, 3.7929058, 69.16564)
+
+[node name="Water19" parent="WatarContainer" unique_id=1847294435 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.920876, 3.7929058, 69.16564)
+
+[node name="Water20" parent="WatarContainer" unique_id=2093251109 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95.21905, 3.7929058, 88.58328)
+
+[node name="Water21" parent="WatarContainer" unique_id=10769459 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.920876, 3.7929058, 88.58328)
+
+[node name="Water22" parent="WatarContainer" unique_id=1988088796 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95.21905, 3.7929058, 108.51976)
+
+[node name="Water23" parent="WatarContainer" unique_id=969376115 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.920876, 3.7929058, 108.51976)
+
+[node name="Water24" parent="WatarContainer" unique_id=499016481 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95.21905, 3.7929058, 127.9374)
+
+[node name="Water25" parent="WatarContainer" unique_id=399196796 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.920876, 3.7929058, 127.9374)
+
+[node name="Water26" parent="WatarContainer" unique_id=811989777 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.788643, 3.7929058, 69.16564)
+
+[node name="Water27" parent="WatarContainer" unique_id=947568291 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.49047, 3.7929058, 69.16564)
+
+[node name="Water28" parent="WatarContainer" unique_id=1780308626 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.788643, 3.7929058, 88.58328)
+
+[node name="Water29" parent="WatarContainer" unique_id=506053888 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.49047, 3.7929058, 88.58328)
+
+[node name="Water30" parent="WatarContainer" unique_id=974598360 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.788643, 3.7929058, 108.51976)
+
+[node name="Water31" parent="WatarContainer" unique_id=1692909285 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.49047, 3.7929058, 108.51976)
+
+[node name="Water32" parent="WatarContainer" unique_id=864237442 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.788643, 3.7929058, 127.9374)
+
+[node name="Water33" parent="WatarContainer" unique_id=1364543463 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.49047, 3.7929058, 127.9374)
+
+[node name="Water34" parent="WatarContainer" unique_id=1152033065 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95.21905, 3.7929058, 145.19315)
+
+[node name="Water" parent="WatarContainer" unique_id=121405312 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.502586, 3.7929058, 69.16564)
+
+[node name="Water2" parent="WatarContainer" unique_id=912098891 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.502586, 3.7929058, 69.16564)
+
+[node name="Water3" parent="WatarContainer" unique_id=663177304 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20441437, 3.7929058, 69.16564)
+
+[node name="Water4" parent="WatarContainer" unique_id=974549752 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.502586, 3.7929058, 88.58328)
+
+[node name="Water5" parent="WatarContainer" unique_id=749081087 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20441437, 3.7929058, 88.58328)
+
+[node name="Water35" parent="WatarContainer" unique_id=98026795 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.920876, 3.7929058, 145.19315)
+
+[node name="Water36" parent="WatarContainer" unique_id=1250364619 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95.21905, 3.7929058, 164.61078)
+
+[node name="Player" parent="." unique_id=873849799 instance=ExtResource("2_h2yge")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 2.2410622, 0)
+
+[node name="TestTurret" parent="." unique_id=2106770395 instance=ExtResource("3_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 0.9934768, -0.11403415, 0, 0.11403415, 0.9934768, 2.2170131, 1.1213756, 8.3658695)
+
+[node name="Enemy" parent="." unique_id=2037530835 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)

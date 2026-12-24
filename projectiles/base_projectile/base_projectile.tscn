@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dc1xpxir26d7t"]
+
+[ext_resource type="Script" uid="uid://c5bixd12tkbs1" path="res://projectiles/base_projectile/base_projectile.gd" id="1_3vtpv"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_cxumd"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_ktebk"]
+
+[node name="BaseProjectile" type="Area3D" unique_id=2069706264]
+collision_layer = 32
+collision_mask = 15
+script = ExtResource("1_3vtpv")
+lifetime = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1156862499]
+shape = SubResource("SphereShape3D_cxumd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=545875154]
+mesh = SubResource("SphereMesh_ktebk")

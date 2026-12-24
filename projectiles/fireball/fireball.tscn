@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://u6am372t24vy"]
+
+[ext_resource type="Script" uid="uid://d118lyokjcd2t" path="res://projectiles/fireball/projectil.gd" id="1_sapav"]
+[ext_resource type="Script" uid="uid://c7js66w4h0arf" path="res://projectiles/fireball/velocity_component.gd" id="2_s6qk6"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ktebk"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gc2ye"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="Fireball" type="Area3D" unique_id=1138711331]
+collision_layer = 16
+collision_mask = 9
+script = ExtResource("1_sapav")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1438403040]
+mesh = SubResource("BoxMesh_ktebk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1879526385]
+shape = SubResource("BoxShape3D_gc2ye")
+
+[node name="ProjectilVelocityComponent" type="Node" parent="." unique_id=1733170527]
+script = ExtResource("2_s6qk6")
+speed = 25.0

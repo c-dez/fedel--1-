@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dhid15nxhsuop"]
+
+[ext_resource type="Script" uid="uid://dubldeh4aqtmc" path="res://test/test_turret/test_turret.gd" id="1_5r4id"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ktebk"]
+top_radius = 0.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_5r4id"]
+radius = 0.25
+
+[node name="TestTurret" type="CharacterBody3D" unique_id=343569872 groups=["enemy"]]
+script = ExtResource("1_5r4id")
+activated = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1018587772]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_ktebk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1533132414]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("CylinderShape3D_5r4id")
+
+[node name="Origin" type="Node3D" parent="." unique_id=1952531746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.1999121)
+
+[node name="Timer" type="Timer" parent="." unique_id=2123006396]
+wait_time = 0.169
+autostart = true

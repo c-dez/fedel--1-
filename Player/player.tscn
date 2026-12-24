@@ -1,0 +1,290 @@
+[gd_scene format=3 uid="uid://bpplupp6kx8ye"]
+
+[ext_resource type="Script" uid="uid://dpa8j0lbrbhvl" path="res://Player/scripts/player.gd" id="1_l8h54"]
+[ext_resource type="PackedScene" uid="uid://cq7i6ubesp0w6" path="res://models/model_test/model_test.tscn" id="2_pisgm"]
+[ext_resource type="Script" uid="uid://mihungoqau0c" path="res://Player/state_machine/state_machine.gd" id="6_apopc"]
+[ext_resource type="Script" uid="uid://dcibmacockb42" path="res://Player/state_machine/states/idle.gd" id="7_00tjw"]
+[ext_resource type="Script" uid="uid://cr1d3xs3f11l7" path="res://Player/state_machine/states/move.gd" id="8_00tjw"]
+[ext_resource type="Script" uid="uid://dpb4d286x1k1m" path="res://Player/state_machine/states/shield_control.gd" id="10_pisgm"]
+[ext_resource type="Script" uid="uid://n6gjy27jfg4w" path="res://Player/state_machine/states/recovery.gd" id="11_apopc"]
+[ext_resource type="Script" uid="uid://fy8ptwo2glma" path="res://Player/state_machine/states/dodge.gd" id="12_5htga"]
+[ext_resource type="Script" uid="uid://ce01rpse07v35" path="res://Player/state_machine/states/on_air.gd" id="12_lfmf2"]
+[ext_resource type="Script" uid="uid://cjc2wuocwvwkw" path="res://Player/ui/player_ui.gd" id="14_dkpta"]
+[ext_resource type="PackedScene" uid="uid://c4p8oj350xpta" path="res://Player/camera/fp_camera/fp_camera.tscn" id="14_gu6f8"]
+[ext_resource type="Script" uid="uid://dkypcl4xburb6" path="res://Player/state_machine/request_attack.gd" id="14_lfmf2"]
+[ext_resource type="Script" uid="uid://dq63fxg712va8" path="res://Player/state_machine/states/jump.gd" id="15_dkpta"]
+[ext_resource type="Shader" uid="uid://cnoxnpa8epipd" path="res://Player/shield/shield.gdshader" id="15_lfmf2"]
+[ext_resource type="Script" uid="uid://dmkoppugfh340" path="res://Player/shield/shield_component.gd" id="16_b1ygp"]
+[ext_resource type="Script" uid="uid://dxp52ofg83x2l" path="res://Player/muzzle/muzzle.gd" id="16_lfmf2"]
+[ext_resource type="Script" uid="uid://dptcuv61pw7d1" path="res://Player/ui/health_ui.gd" id="16_n471f"]
+[ext_resource type="PackedScene" uid="uid://c3tbtkljm7qny" path="res://Player/target_component/target_component.tscn" id="16_pisgm"]
+[ext_resource type="Script" uid="uid://cp6ivpxea2sr0" path="res://Player/ui/damage_flash.gd" id="17_7emwf"]
+[ext_resource type="Script" uid="uid://gvlbpthllfqc" path="res://Player/overcharge_rig/overcharge_rig.gd" id="18_b1ygp"]
+[ext_resource type="Script" uid="uid://chujfaxkmp1qp" path="res://components/health/health.gd" id="19_o28un"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hvfyp"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ktebk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_latbv"]
+albedo_color = Color(1, 0.39215687, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ktebk"]
+material = SubResource("StandardMaterial3D_latbv")
+size = Vector3(1, 1, 0.3310547)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gu6f8"]
+render_priority = 0
+shader = ExtResource("15_lfmf2")
+shader_parameter/shield_color = Color(0.35, 0.12, 1, 1)
+shader_parameter/opacity = 0.12
+shader_parameter/edge_intensity = 0.8
+shader_parameter/wave_speed = 8.0
+shader_parameter/wave_scale = 8.0
+shader_parameter/overload = 0.0
+shader_parameter/overload_color = Color(0.8, 0.3, 1, 1)
+shader_parameter/pulse_speed = 4.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_ktebk"]
+material = SubResource("ShaderMaterial_gu6f8")
+flip_faces = true
+radius = 2.0
+height = 4.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ktebk"]
+radius = 2.1
+
+[sub_resource type="SphereMesh" id="SphereMesh_latbv"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_3b5d0"]
+
+[node name="Player" type="CharacterBody3D" unique_id=873849799 groups=["player"]]
+collision_layer = 3
+script = ExtResource("1_l8h54")
+metadata/_edit_horizontal_guides_ = [450.0]
+metadata/_edit_vertical_guides_ = [640.0]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1265757587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_hvfyp")
+metadata/_edit_lock_ = true
+
+[node name="Skin" type="Node3D" parent="." unique_id=126926802]
+unique_name_in_owner = true
+metadata/_edit_lock_ = true
+
+[node name="Mesh" type="MeshInstance3D" parent="Skin" unique_id=14726940]
+visible = false
+mesh = SubResource("CapsuleMesh_ktebk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Skin/Mesh" unique_id=657584417]
+transform = Transform3D(1, 0, 0, 0, 0.3067053, 0, 0, 0, 1, 0, 0.44711077, -0.33447266)
+mesh = SubResource("BoxMesh_ktebk")
+
+[node name="model_test" parent="Skin" unique_id=257878597 instance=ExtResource("2_pisgm")]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, 0, 0)
+visible = false
+
+[node name="StateLabel" type="Label" parent="." unique_id=1516170203]
+unique_name_in_owner = true
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="ComboLabel" type="Label" parent="." unique_id=1100611068]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -23.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="StateMachine" type="Node" parent="." unique_id=161325522]
+script = ExtResource("6_apopc")
+metadata/_custom_type_script = "uid://dvskwfg0et0df"
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1844404119]
+script = ExtResource("7_00tjw")
+metadata/_custom_type_script = "uid://bjhk7q5skhk76"
+
+[node name="Move" type="Node" parent="StateMachine" unique_id=70612700]
+script = ExtResource("8_00tjw")
+metadata/_custom_type_script = "uid://bjhk7q5skhk76"
+
+[node name="Jump" type="Node" parent="StateMachine" unique_id=1665414175]
+script = ExtResource("15_dkpta")
+metadata/_custom_type_script = "uid://bjhk7q5skhk76"
+
+[node name="Dodge" type="Node" parent="StateMachine" unique_id=273700944]
+script = ExtResource("12_5htga")
+metadata/_custom_type_script = "uid://bjhk7q5skhk76"
+
+[node name="DodgeTimer" type="Timer" parent="StateMachine/Dodge" unique_id=2136894810]
+one_shot = true
+
+[node name="Recovery" type="Node" parent="StateMachine" unique_id=480976096]
+script = ExtResource("11_apopc")
+metadata/_custom_type_script = "uid://bjhk7q5skhk76"
+
+[node name="RequestAttack" type="Node" parent="StateMachine" unique_id=923023751]
+script = ExtResource("14_lfmf2")
+
+[node name="ShieldControl" type="Node" parent="StateMachine" unique_id=2047035209]
+script = ExtResource("10_pisgm")
+
+[node name="OnAir" type="Node" parent="StateMachine" unique_id=434966521]
+script = ExtResource("12_lfmf2")
+metadata/_custom_type_script = "uid://bjhk7q5skhk76"
+
+[node name="Muzzle" type="Node3D" parent="." unique_id=1474674402]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9139614, -0.78313273)
+script = ExtResource("16_lfmf2")
+
+[node name="TargetComponent" parent="." unique_id=1477546706 instance=ExtResource("16_pisgm")]
+unique_name_in_owner = true
+
+[node name="FPCamera" parent="." unique_id=381484630 instance=ExtResource("14_gu6f8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.52, 0)
+
+[node name="PlayerUI" type="CanvasLayer" parent="." unique_id=733361650]
+script = ExtResource("14_dkpta")
+
+[node name="MarginContainer" type="MarginContainer" parent="PlayerUI" unique_id=1038032098]
+anchors_preset = -1
+anchor_left = 0.39100003
+anchor_top = 0.814
+anchor_right = 0.609
+anchor_bottom = 0.91700006
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PlayerUI/MarginContainer" unique_id=831841388]
+layout_mode = 2
+
+[node name="PowerLabel" type="Label" parent="PlayerUI/MarginContainer/VBoxContainer" unique_id=1148164501]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="PlayerUI/MarginContainer/VBoxContainer" unique_id=1915052571]
+custom_minimum_size = Vector2(250, 20)
+layout_mode = 2
+step = 1.0
+show_percentage = false
+
+[node name="Crosshair" type="Control" parent="PlayerUI" unique_id=1052531737]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_top = 90.0
+offset_right = 40.0
+offset_bottom = 130.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.125, 1.125)
+mouse_filter = 2
+
+[node name="Top" type="ColorRect" parent="PlayerUI/Crosshair" unique_id=1126305503]
+layout_mode = 0
+offset_left = -1.0
+offset_top = -12.0
+offset_right = 1.0
+offset_bottom = -4.0
+
+[node name="Bottom" type="ColorRect" parent="PlayerUI/Crosshair" unique_id=247629526]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 4.0
+offset_right = 1.0
+offset_bottom = 12.0
+
+[node name="Left" type="ColorRect" parent="PlayerUI/Crosshair" unique_id=1324970335]
+layout_mode = 0
+offset_left = -12.0
+offset_top = -1.0
+offset_right = -4.0
+offset_bottom = 1.0
+
+[node name="Right" type="ColorRect" parent="PlayerUI/Crosshair" unique_id=334760231]
+layout_mode = 0
+offset_left = 4.0
+offset_top = -1.0
+offset_right = 12.0
+offset_bottom = 1.0
+
+[node name="Health" type="Control" parent="PlayerUI" unique_id=548648376]
+layout_mode = 3
+anchor_left = 0.36400002
+anchor_top = 0.79600006
+anchor_right = 0.41300002
+anchor_bottom = 0.84400004
+grow_vertical = 0
+script = ExtResource("16_n471f")
+
+[node name="HealthLabel" type="Label" parent="PlayerUI/Health" unique_id=187617366]
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 81.0
+theme_override_font_sizes/font_size = 28
+text = "100
+"
+
+[node name="DamageFlash" type="ColorRect" parent="PlayerUI" unique_id=779486671]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.9137255, 0, 0, 0)
+script = ExtResource("17_7emwf")
+
+[node name="ShieldComponent" type="Node3D" parent="." unique_id=768481844]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("16_b1ygp")
+
+[node name="ShieldVisual" type="MeshInstance3D" parent="ShieldComponent" unique_id=1919223903]
+visible = false
+mesh = SubResource("SphereMesh_ktebk")
+
+[node name="ShieldArea" type="Area3D" parent="ShieldComponent" unique_id=157464475]
+visible = false
+collision_layer = 8
+collision_mask = 32
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ShieldComponent/ShieldArea" unique_id=1460598998]
+shape = SubResource("SphereShape3D_ktebk")
+
+[node name="OverchargeRig" type="Node3D" parent="." unique_id=1092639379]
+visible = false
+script = ExtResource("18_b1ygp")
+
+[node name="LeftRock" type="Node3D" parent="OverchargeRig" unique_id=1964835528]
+
+[node name="Mesh" type="MeshInstance3D" parent="OverchargeRig/LeftRock" unique_id=356107965]
+mesh = SubResource("SphereMesh_latbv")
+
+[node name="L_Muzzle" type="Marker3D" parent="OverchargeRig/LeftRock" unique_id=413290883]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6608887)
+
+[node name="RightRock" type="Node3D" parent="OverchargeRig" unique_id=979469411]
+
+[node name="Mesh" type="MeshInstance3D" parent="OverchargeRig/RightRock" unique_id=1315287492]
+mesh = SubResource("SphereMesh_3b5d0")
+
+[node name="R_Muzzle" type="Marker3D" parent="OverchargeRig/RightRock" unique_id=549116037]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6608887)
+
+[node name="Health" type="Node" parent="." unique_id=1846785176]
+script = ExtResource("19_o28un")
+metadata/_custom_type_script = "uid://chujfaxkmp1qp"

@@ -1,0 +1,129 @@
+extends CharacterBody3D
+
+
+enum EnemyState {
+	idle,
+	chase,
+	attack
+}
+
+@export_group('Movement')
+@export var move_speed := 3.0
+@export var prefered_distance := 8.0
+@export var min_distance := 5.0
+
+@export_group('Combat')
+@export var attack_range := 12.
+@export var fire_rate := 2.
+
+var current_state := EnemyState.idle
+
+var player: Node3D = null
+
+var attack_timer := 0.
+
+@onready var detection_area: Area3D = $DetectionArea
+@onready var muzzle: Marker3D = $Muzzle
+var gravity: float = ProjectSettings.get_setting(
+    "physics/3d/default_gravity"
+)
+
+func _ready() -> void:
+	detection_area.body_entered.connect(_on_body_entered)
+	detection_area.body_exited.connect(_on_body_exited)
+
+
+func _physics_process(delta: float) -> void:
+	if not is_on_floor():
+		velocity.y -= gravity * delta
+	else:
+		velocity.y = 0.
+
+	if player == null or not is_instance_valid(player):
+		current_state = EnemyState.idle
+		velocity.x = 0.
+		velocity.z = 0.
+		move_and_slide()
+		return
+
+	var distance := global_position.distance_squared_to(
+		player.global_position
+	)
+
+	if distance > attack_range:
+		current_state = EnemyState.chase
+	else:
+		current_state = EnemyState.attack
+
+	match current_state:
+		EnemyState.chase:
+			chase_player()
+		EnemyState.attack:
+			attack_player(delta)
+			
+	move_and_slide()
+
+
+func chase_player() -> void:
+	var direction := player.global_position - global_position
+
+	direction.y = 0.
+	direction.normalized()
+
+	velocity.x = direction.x * move_speed
+	velocity.z = direction.z * move_speed
+
+	face_player()
+
+
+func attack_player(delta: float) -> void:
+	var distance := global_position.distance_squared_to(
+		player.global_position
+	)
+
+	var direction := player.global_position - global_position
+	direction.y = 0.0
+	direction = direction.normalized()
+
+	# retrocede si jugador se hacerca demasiado
+	if distance < min_distance:
+		velocity.x = - direction.x * move_speed
+		velocity.z = - direction.z * move_speed
+
+	# se4 hacerca si esta demasiado lejos
+	elif distance > prefered_distance:
+		velocity.x = direction.x * move_speed
+		velocity.z = direction.z * move_speed
+
+	else:
+		velocity.x = 0.
+		velocity.z = 0.
+
+	face_player()
+
+	attack_timer -= delta
+
+	if attack_timer <= 0.0:
+		shoot()
+		attack_timer = fire_rate
+
+
+func face_player() -> void:
+	var target := player.global_position
+	target.y = global_position.y
+
+	look_at(target, Vector3.UP)
+
+
+func shoot() -> void:
+	print('enemy shoots')
+	#sistema de proyectiles
+
+func _on_body_entered(body: Node3D) -> void:
+	if body.is_in_group('player'):
+		player = body
+
+
+func _on_body_exited(body:Node3D)->void:
+	if body == player:
+		player = null

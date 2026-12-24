@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://b2g164kbbaxio"]
+
+[ext_resource type="Script" uid="uid://cg6bsj82yaat8" path="res://enemies/enemy/enemy_ai.gd" id="1_61s3f"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ktebk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_61s3f"]
+albedo_color = Color(1, 0.07999998, 0.07999998, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ktebk"]
+material = SubResource("StandardMaterial3D_61s3f")
+size = Vector3(1, 0.35113525, 0.44030762)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8tnym"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ktebk"]
+radius = 15.0
+
+[node name="Enemy" type="CharacterBody3D" unique_id=2037530835 groups=["enemy"]]
+script = ExtResource("1_61s3f")
+move_speed = 0.5
+
+[node name="Skin" type="MeshInstance3D" parent="." unique_id=1106397371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_ktebk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Skin" unique_id=577101524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32960653, -0.3528328)
+mesh = SubResource("BoxMesh_ktebk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1958632141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_8tnym")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1692102437]
+
+[node name="DetectionArea" type="Area3D" parent="." unique_id=1761583008]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea" unique_id=1396976117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9497657, 0)
+visible = false
+shape = SubResource("SphereShape3D_ktebk")
+
+[node name="Muzzle" type="Marker3D" parent="." unique_id=1765248076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.034756, -0.633227)

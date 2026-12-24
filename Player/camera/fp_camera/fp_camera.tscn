@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c4p8oj350xpta"]
+
+[ext_resource type="Script" uid="uid://bh44olwh1m0oh" path="res://Player/camera/fp_camera/fp_camera.gd" id="1_vu85g"]
+
+[node name="FPCamera" type="Camera3D" unique_id=381484630]
+script = ExtResource("1_vu85g")
