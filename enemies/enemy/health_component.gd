@@ -14,11 +14,9 @@ func _ready() -> void:
 	# took_damage.connect(_on_took_damage)
 	died.connect(_on_died)
 
-func take_damage(ammount: int) -> void:
-	# if current_health <= 0:
-	# 	return
+func take_damage(amount: int) -> void:
 	took_damage.emit()
-	var new_amount = ammount * owner.defense_mult
+	var new_amount = amount * owner.defense_mult
 	current_health = maxi(current_health - new_amount, 0)
 
 	if current_health <= 0:

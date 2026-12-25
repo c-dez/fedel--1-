@@ -139,11 +139,11 @@ func shoot() -> void:
 
 	muzzle.add_child(p)
 	
-	p.launch(-muzzle.global_transform.basis.z)
-	
 	p.damage = roundi(projectile_damage * damage_mult)
 	p.speed = projectile_speed
 	p.gravity_strenght = 0.
+	
+	p.launch(-muzzle.global_transform.basis.z)
 	
 
 func apply_support_buff() -> void:
