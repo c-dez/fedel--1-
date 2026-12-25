@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-@export var follow_distance := 3.
+@export var follow_distance := 5.
 @export var support_range := 12.
 @export var move_speed := 4.
 
@@ -82,8 +82,9 @@ func _on_detection_area_body_entered(body: Node3D) -> void:
 
 				
 func _on_detection_area_body_exited(body: Node3D) -> void:
-	if body == player:
-		player = null
+	# if body == player:
+	# 	player = null
+	pass
 
 #----------------------
 
@@ -92,22 +93,22 @@ func find_new_ally() -> void:
 		if body == self:
 			continue
 
-		# if not body.is_in_group('enemy'):
-		# 	continue
+		if not body.is_in_group('enemy'):
+			continue
 
-		# if not body.has_method('apply_support_buff'):
-		# 	continue
+		if not body.has_method('apply_support_buff'):
+			continue
 
-		# if body.health.current_health <= 0:
-		# 	continue
+		if body.health.current_health <= 0:
+			continue
 			
-		if body.is_in_group('enemy'):
-			select_ally(body)
-			return
+		select_ally(body)
+		return
 		
+	
 
+	
 func select_ally(ally: CharacterBody3D) -> void:
-	print('select')
 	if not is_instance_valid(ally):
 		return
 
@@ -119,7 +120,8 @@ func select_ally(ally: CharacterBody3D) -> void:
 		return
 
 	current_ally = ally
-	current_ally.apply_suport_buff()
+	current_ally.apply_support_buff()
+	player = current_ally.player
 	
 func validate_ally() -> void:
 	if not is_instance_valid(current_ally):
