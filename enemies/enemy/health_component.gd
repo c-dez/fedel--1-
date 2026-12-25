@@ -18,8 +18,8 @@ func take_damage(ammount: int) -> void:
 	# if current_health <= 0:
 	# 	return
 	took_damage.emit()
-
-	current_health = maxi(current_health - ammount, 0)
+	var new_amount = ammount * owner.defense_mult
+	current_health = maxi(current_health - new_amount, 0)
 
 	if current_health <= 0:
 		died.emit()

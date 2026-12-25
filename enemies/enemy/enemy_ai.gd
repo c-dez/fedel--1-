@@ -43,6 +43,12 @@ var _gravity: float = ProjectSettings.get_setting(
 
 @onready var health: HealthComponent = $HealthComponent
 
+# multipliers
+var damage_mult := 1.
+var defense_mult := 1.
+var attack_speed_mult := 1.
+
+
 func _ready() -> void:
 	detection_area.body_entered.connect(_on_body_entered)
 	detection_area.body_exited.connect(_on_body_exited)
@@ -104,7 +110,7 @@ func attack_player(delta: float) -> void:
 
 	if attack_timer <= 0.0:
 		shoot()
-		attack_timer = fire_rate
+		attack_timer = fire_rate / attack_speed_mult
 
 
 func face_player() -> void:
@@ -134,9 +140,21 @@ func shoot() -> void:
 	muzzle.add_child(p)
 	
 	p.launch(-muzzle.global_transform.basis.z)
-	p.damage = projectile_damage
+	
+	p.damage = roundi(projectile_damage * damage_mult)
 	p.speed = projectile_speed
 	p.gravity_strenght = 0.
+	
+
+func apply_support_buff() -> void:
+	damage_mult = 1.3
+	defense_mult = 0.6
+	attack_speed_mult = 1.15
+
+func remove_support_buff() -> void:
+	damage_mult = 1.0
+	defense_mult = 1.0
+	attack_speed_mult = 1.0
 	
 
 func _on_body_entered(body: Node3D) -> void:

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bulssgrogop5d"]
+
+[ext_resource type="Script" uid="uid://drf5d7gu2llyr" path="res://enemies/amplificador/health_component.gd" id="1_wcvyu"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_ktebk"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ktebk"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_latbv"]
+radius = 20.0
+
+[node name="Amplificador" type="CharacterBody3D" unique_id=376190591]
+
+[node name="Skin" type="MeshInstance3D" parent="." unique_id=407210690]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("SphereMesh_ktebk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1263883015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("SphereShape3D_ktebk")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1495406944]
+
+[node name="DetectionArea" type="Area3D" parent="." unique_id=279531171]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea" unique_id=128909266]
+visible = false
+shape = SubResource("SphereShape3D_latbv")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=951757005]
+script = ExtResource("1_wcvyu")
+max_health = 50
+metadata/_custom_type_script = "uid://cffcvjcmji4uf"
+
+[node name="Muzzle" type="Node3D" parent="." unique_id=1332882543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.19501, 0)
+
+[node name="SupportVisual" type="Node3D" parent="." unique_id=826435422]
