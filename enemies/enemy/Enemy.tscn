@@ -51,7 +51,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_8tnym")
 
 [node name="NavigationEnemy" type="NavigationAgent3D" parent="." unique_id=1692102437]
-debug_enabled = true
 script = ExtResource("4_4djib")
 
 [node name="DetectionArea" type="Area3D" parent="." unique_id=1761583008]

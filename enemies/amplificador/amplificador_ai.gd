@@ -4,15 +4,15 @@ extends CharacterBody3D
 @export var support_range := 12.
 @export var move_speed := 4.
 
-var defense_mult :=1.
+var defense_mult := 1.
 var player: CharacterBody3D = null
 var current_ally: CharacterBody3D = null
 
 @onready var nav: NavigationAgent3D = $NavigationAgent3D
 @onready var detection_area: Area3D = $DetectionArea
-@onready var health:HealthComponent = $HealthComponent
+@onready var health: HealthComponent = $HealthComponent
 
-@onready var support_visual :MeshInstance3D = $SupportVisual
+@onready var support_visual: MeshInstance3D = $SupportVisual
 var ally_search_frames: int = 15
 var ally_search_counter: int = 0
 func _ready() -> void:
@@ -40,7 +40,6 @@ func _physics_process(delta: float) -> void:
 #-------------
 
 
-
 func follow_ally() -> void:
 	if not is_instance_valid(current_ally):
 		return
@@ -64,12 +63,12 @@ func follow_ally() -> void:
 	velocity.z = direction.z * move_speed
 
 #-----------------
-var lateral_offset:= 5.
+var lateral_offset := 5.
 var min_reposition_time := 2.0
 var max_reposition_time := 4.0
 
-var reposition_timer:= 0.
-var current_lateral_offset:= 0.
+var reposition_timer := 0.
+var current_lateral_offset := 0.
 func get_support_position() -> Vector3:
 	support_visual.target = current_ally.head_target
 	var direction = current_ally.global_position - player.global_position
@@ -79,14 +78,14 @@ func get_support_position() -> Vector3:
 	# return current_ally.global_position + direction * follow_distance
 
 	var lateral = Vector3(-direction.z, 0., direction.x)
-	return current_ally.global_position + direction * follow_distance + lateral* current_lateral_offset 
+	return current_ally.global_position + direction * follow_distance + lateral * current_lateral_offset
 
-func update_reposition(delta:float)->void:
+func update_reposition(delta: float) -> void:
 	reposition_timer -= delta
 
 	if reposition_timer <= 0.:
 		current_lateral_offset = randf_range(
-			-lateral_offset,
+			- lateral_offset,
 			lateral_offset
 		)
 
@@ -107,7 +106,7 @@ func _on_detection_area_body_entered(body: Node3D) -> void:
 				select_ally(body)
 
 				
-func _on_detection_area_body_exited(body: Node3D) -> void:
+func _on_detection_area_body_exited(_body: Node3D) -> void:
 	# if body == player:
 	# 	player = null
 	pass
@@ -132,8 +131,6 @@ func find_new_ally() -> void:
 		return
 		
 	
-
-	
 func select_ally(ally: CharacterBody3D) -> void:
 	if not is_instance_valid(ally):
 		return
@@ -155,9 +152,7 @@ func validate_ally() -> void:
 		return
 
 	if current_ally.health.current_health <= 10.:
-		# current_ally.remove_support()
 		current_ally = null
 
-func _on_died()->void:
-	print('on died')
+func _on_died() -> void:
 	current_ally.remove_support_buff()

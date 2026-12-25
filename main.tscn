@@ -244,7 +244,6 @@ transform = Transform3D(1, 0, 0, 0, 0.9934768, -0.11403415, 0, 0.11403415, 0.993
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1191746027]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.021188736, -0.0065956116, 0.0056915283)
 navigation_mesh = SubResource("NavigationMesh_ktebk")
 
 [node name="Floor" type="CSGBox3D" parent="NavigationRegion3D" unique_id=1970355650 groups=["terrain"]]
