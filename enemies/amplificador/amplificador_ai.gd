@@ -12,6 +12,7 @@ var current_ally: CharacterBody3D = null
 @onready var detection_area: Area3D = $DetectionArea
 @onready var health:HealthComponent = $HealthComponent
 
+@onready var support_visual :MeshInstance3D = $SupportVisual
 var ally_search_frames: int = 15
 var ally_search_counter: int = 0
 func _ready() -> void:
@@ -19,10 +20,12 @@ func _ready() -> void:
 	detection_area.connect("body_exited", _on_detection_area_body_exited)
 
 
-func _physics_process(_delta: float) -> void:
-	validate_ally()
-	follow_ally()
+func _physics_process(delta: float) -> void:
 	# ejecuta cada ally_search_frames
+	validate_ally()
+	update_reposition(delta)
+	follow_ally()
+	# support_visual.target = current_ally.head_marker
 	if current_ally == null:
 		ally_search_counter += 1
 		if ally_search_counter >= ally_search_frames:
@@ -59,16 +62,38 @@ func follow_ally() -> void:
 	velocity.x = direction.x * move_speed
 	velocity.z = direction.z * move_speed
 
+#-----------------
+var lateral_offset:= 5.
+var min_reposition_time := 2.0
+var max_reposition_time := 4.0
 
-
+var reposition_timer:= 0.
+var current_lateral_offset:= 0.
 func get_support_position() -> Vector3:
+	support_visual.target = current_ally.head_target
 	var direction = current_ally.global_position - player.global_position
 	direction.y = 0.0
 	direction = direction.normalized()
 
-	return current_ally.global_position + direction * follow_distance
+	# return current_ally.global_position + direction * follow_distance
 
+	var lateral = Vector3(-direction.z, 0., direction.x)
+	return current_ally.global_position + direction * follow_distance + lateral* current_lateral_offset 
 
+func update_reposition(delta:float)->void:
+	reposition_timer -= delta
+
+	if reposition_timer <= 0.:
+		current_lateral_offset = randf_range(
+			-lateral_offset,
+			lateral_offset
+		)
+
+		reposition_timer = randf_range(
+			min_reposition_time,
+			max_reposition_time
+		)
+		
 #------
 func _on_detection_area_body_entered(body: Node3D) -> void:
 	if body.is_in_group('player'):

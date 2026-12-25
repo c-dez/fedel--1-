@@ -42,6 +42,8 @@ var _gravity: float = ProjectSettings.get_setting(
 # healthComponent
 
 @onready var health: HealthComponent = $HealthComponent
+@onready var head_target:Marker3D = $HeadTarget
+
 
 # multipliers
 var damage_mult := 1.
