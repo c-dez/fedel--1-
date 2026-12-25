@@ -35,13 +35,13 @@ var _gravity: float = ProjectSettings.get_setting(
 @export var projectile_damage := 1
 
 
-@onready var nav: NavigationAgent3D = $NavigationAgent3D
+@onready var nav: NavigationAgent3D = $NavigationEnemy
 
 @onready var vision: ShapeCast3D = $Muzzle/Vision
 
 # healthComponent
 
-@onready var health :HealthComponent = $HealthComponent
+@onready var health: HealthComponent = $HealthComponent
 
 func _ready() -> void:
 	detection_area.body_entered.connect(_on_body_entered)
@@ -72,30 +72,13 @@ func _physics_process(delta: float) -> void:
 
 	match current_state:
 		EnemyState.chase:
-			chase_player()
+			nav.chase_player()
 		EnemyState.attack:
 			attack_player(delta)
 			
 	move_and_slide()
 
 	
-func chase_player() -> void:
-	if Engine.get_physics_frames() % 4 == 0:
-	# 	return
-		nav.target_position = player.global_position
-
-		var next_pos = nav.get_next_path_position()
-
-		var direction = next_pos - global_position
-		direction.y = 0.0
-		direction = direction.normalized()
-
-		velocity.x = direction.x * move_speed
-		velocity.z = direction.z * move_speed
-
-	face_player()
-
-
 func attack_player(delta: float) -> void:
 	var distance := global_position.distance_to(player.global_position)
 
@@ -110,9 +93,7 @@ func attack_player(delta: float) -> void:
 
 	# se4 hacerca si esta demasiado lejos
 	elif distance > prefered_distance:
-		# velocity.x = direction.x * move_speed
-		# velocity.z = direction.z * move_speed
-		chase_player()
+		nav.chase_player()
 	else:
 		velocity.x = 0.
 		velocity.z = 0.
@@ -127,8 +108,6 @@ func attack_player(delta: float) -> void:
 
 
 func face_player() -> void:
-	# if Engine.get_physics_frames() % 30 !=0:
-	# 	return
 	var target := player.global_position
 	target.y = global_position.y
 
@@ -169,7 +148,7 @@ func _on_body_exited(body: Node3D) -> void:
 	if body == player:
 		player = null
 
-func gravity(delta:float)->void:
+func gravity(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y -= _gravity * delta
 	else:

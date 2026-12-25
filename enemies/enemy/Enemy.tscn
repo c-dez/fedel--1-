@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dc1xpxir26d7t" path="res://projectiles/base_projectile/base_projectile.tscn" id="2_8tnym"]
 [ext_resource type="Script" uid="uid://ieflckmqlc53" path="res://enemies/enemy/skin.gd" id="3_0a6nj"]
 [ext_resource type="Script" uid="uid://dmcorwosfqwqb" path="res://enemies/enemy/vision.gd" id="3_la8w7"]
+[ext_resource type="Script" uid="uid://b4l3bo832efx5" path="res://enemies/enemy/navigation_enemy.gd" id="4_4djib"]
 [ext_resource type="Script" uid="uid://cffcvjcmji4uf" path="res://enemies/enemy/health_component.gd" id="5_4djib"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3vtpv"]
@@ -50,8 +51,9 @@ mesh = SubResource("BoxMesh_ktebk")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_8tnym")
 
-[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1692102437]
+[node name="NavigationEnemy" type="NavigationAgent3D" parent="." unique_id=1692102437]
 debug_enabled = true
+script = ExtResource("4_4djib")
 
 [node name="DetectionArea" type="Area3D" parent="." unique_id=1761583008]
 collision_layer = 0
