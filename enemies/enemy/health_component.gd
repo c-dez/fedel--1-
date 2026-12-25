@@ -16,7 +16,7 @@ func _ready() -> void:
 
 func take_damage(amount: int) -> void:
 	took_damage.emit()
-	var new_amount = amount * owner.defense_mult
+	var new_amount = int(amount / owner.defense_mult)
 	current_health = maxi(current_health - new_amount, 0)
 
 	if current_health <= 0:
