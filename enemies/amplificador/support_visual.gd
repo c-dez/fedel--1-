@@ -54,6 +54,14 @@ func update_beam()->void:
 		var p1 = start.lerp(finish, t1)
 		var p2 = start.lerp(finish, t2)
 
+		#curvatura
+		var curve = Vector3.UP * sin(PI * t1) * 1.5
+		var curve2 = Vector3.UP * sin(PI * t2) * 1.5
+
+		p1 += curve
+		p2 += curve2
+
+
 		if i > 0:
 			p1 += side * randf_range(- noise_strenght, noise_strenght)
 		if i + 1 < segments:

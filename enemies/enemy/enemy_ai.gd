@@ -149,9 +149,9 @@ func shoot() -> void:
 	
 
 func apply_support_buff() -> void:
-	damage_mult = 1.3
+	damage_mult = 2
 	defense_mult = 0.6
-	attack_speed_mult = 1.15
+	attack_speed_mult = 1.5
 
 func remove_support_buff() -> void:
 	damage_mult = 1.0

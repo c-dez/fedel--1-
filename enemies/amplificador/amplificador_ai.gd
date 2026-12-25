@@ -18,6 +18,7 @@ var ally_search_counter: int = 0
 func _ready() -> void:
 	detection_area.connect("body_entered", _on_detection_area_body_entered)
 	detection_area.connect("body_exited", _on_detection_area_body_exited)
+	health.died.connect(_on_died)
 
 
 func _physics_process(delta: float) -> void:
@@ -156,3 +157,7 @@ func validate_ally() -> void:
 	if current_ally.health.current_health <= 10.:
 		# current_ally.remove_support()
 		current_ally = null
+
+func _on_died()->void:
+	print('on died')
+	current_ally.remove_support_buff()
