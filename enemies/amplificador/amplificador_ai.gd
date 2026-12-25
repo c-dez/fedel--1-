@@ -155,4 +155,6 @@ func validate_ally() -> void:
 		current_ally = null
 
 func _on_died() -> void:
+	if current_ally == null:
+		return
 	current_ally.remove_support_buff()
