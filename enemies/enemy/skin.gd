@@ -9,11 +9,15 @@ extends MeshInstance3D
 var flash_material: StandardMaterial3D
 var flash_tween: Tween
 
+@onready var health:HealthComponent = owner.get_node('HealthComponent')
+
 
 func _ready() -> void:
 	original_material = get_active_material(0)
 	flash_material = original_material.duplicate() as StandardMaterial3D
 	set_surface_override_material(0, flash_material)
+
+	health.connect('took_damage', _on_took_damage)
 
 
 func play_hit_flash() -> void:
@@ -30,3 +34,6 @@ func play_hit_flash() -> void:
 		original_material.albedo_color,
 		flash_duration
 	)
+
+func _on_took_damage()->void:
+	play_hit_flash()

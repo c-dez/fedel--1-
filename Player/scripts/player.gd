@@ -21,7 +21,7 @@ var _jump_fall_gravity: float
 
 @onready var camera = get_node('FPCamera')
 @onready var skin: Node3D = %Skin
-@onready var health: Health = $Health
+@onready var health: HealthPlayer = $Health
 
 
 func _ready() -> void:
@@ -96,9 +96,9 @@ func _calculate_gravity() -> void:
 
 
 func rotate_skin_towards_direction(
-    direction: Vector3,
-    speed: float,
-    delta: float
+	direction: Vector3,
+	speed: float,
+	delta: float
 ) -> void:
 	if direction.length_squared() < 0.1:
 		return
@@ -106,7 +106,7 @@ func rotate_skin_towards_direction(
 	var target_angle := atan2(direction.x, direction.z) + PI
 
 	skin.global_rotation.y = lerp_angle(
-        skin.global_rotation.y,
-        target_angle,
-        speed * delta
-    )
+		skin.global_rotation.y,
+		target_angle,
+		speed * delta
+	)

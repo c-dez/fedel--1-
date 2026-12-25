@@ -1,5 +1,5 @@
 extends Node
-class_name Health
+class_name HealthPlayer
 
 
 signal health_changed(current: int, maximum: int)

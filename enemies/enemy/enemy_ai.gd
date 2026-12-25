@@ -39,6 +39,10 @@ var _gravity: float = ProjectSettings.get_setting(
 
 @onready var vision: ShapeCast3D = $Muzzle/Vision
 
+# healthComponent
+
+@onready var health :HealthComponent = $HealthComponent
+
 func _ready() -> void:
 	detection_area.body_entered.connect(_on_body_entered)
 	detection_area.body_exited.connect(_on_body_exited)

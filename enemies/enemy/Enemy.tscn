@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://cg6bsj82yaat8" path="res://enemies/enemy/enemy_ai.gd" id="1_61s3f"]
 [ext_resource type="PackedScene" uid="uid://dc1xpxir26d7t" path="res://projectiles/base_projectile/base_projectile.tscn" id="2_8tnym"]
+[ext_resource type="Script" uid="uid://ieflckmqlc53" path="res://enemies/enemy/skin.gd" id="3_0a6nj"]
 [ext_resource type="Script" uid="uid://dmcorwosfqwqb" path="res://enemies/enemy/vision.gd" id="3_la8w7"]
+[ext_resource type="Script" uid="uid://cffcvjcmji4uf" path="res://enemies/enemy/health_component.gd" id="5_4djib"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3vtpv"]
 
@@ -36,6 +38,9 @@ projectile_scene = ExtResource("2_8tnym")
 [node name="Skin" type="MeshInstance3D" parent="." unique_id=1106397371]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("CapsuleMesh_ktebk")
+script = ExtResource("3_0a6nj")
+flash_color = Color(1, 0.07999998, 0.07999998, 1)
+original_material = SubResource("StandardMaterial3D_3vtpv")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Skin" unique_id=577101524]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32960653, -0.3528328)
@@ -66,3 +71,6 @@ target_position = Vector3(0, 0, -50)
 max_results = 2
 collision_mask = 3
 script = ExtResource("3_la8w7")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=128002225]
+script = ExtResource("5_4djib")

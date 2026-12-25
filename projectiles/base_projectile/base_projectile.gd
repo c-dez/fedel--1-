@@ -2,7 +2,6 @@ extends Area3D
 class_name BaseProjectile
 
 
-
 @export_group('Stats')
 @export var damage: int = 10
 @export var speed: float = 25
@@ -19,7 +18,7 @@ var launched: bool = false
 # particles
 const TERRAIN_IMPACT: PackedScene = preload('res://projectiles/particles/terrain/terrain_impact.tscn')
 
-const IMPACT_WAVE :PackedScene =  preload('res://projectiles/particles/terrain/ground_impact_wave.tscn')
+const IMPACT_WAVE: PackedScene = preload('res://projectiles/particles/terrain/ground_impact_wave.tscn')
 
 # var collision_mask = 
 
@@ -62,8 +61,10 @@ func launch(
 func _on_body_entered(body: Node3D) -> void:
 	if body == shooter:
 		return
+
+
 	if body.is_in_group('enemy'):
-		print('body entered: ', body.name)
+		body.health.take_damage(damage)
 		spawn_terrain_impact()
 
 		queue_free()
@@ -87,8 +88,8 @@ func spawn_terrain_impact() -> void:
 	impact.global_position = global_position
 
 
-func spawn_wave_impact()->void:
-	var wave:Node3D = IMPACT_WAVE.instantiate()
+func spawn_wave_impact() -> void:
+	var wave: Node3D = IMPACT_WAVE.instantiate()
 	get_tree().current_scene.add_child(wave)
 	wave.global_position = global_position
 
