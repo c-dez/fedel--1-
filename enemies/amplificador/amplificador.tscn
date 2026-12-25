@@ -10,7 +10,7 @@
 [sub_resource type="SphereShape3D" id="SphereShape3D_latbv"]
 radius = 20.0
 
-[node name="Amplificador" type="CharacterBody3D" unique_id=376190591]
+[node name="Amplificador" type="CharacterBody3D" unique_id=376190591 groups=["enemy"]]
 script = ExtResource("1_u66is")
 
 [node name="Skin" type="MeshInstance3D" parent="." unique_id=407210690]
