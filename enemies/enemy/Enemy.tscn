@@ -4,7 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://dc1xpxir26d7t" path="res://projectiles/base_projectile/base_projectile.tscn" id="2_8tnym"]
 [ext_resource type="Script" uid="uid://dmcorwosfqwqb" path="res://enemies/enemy/vision.gd" id="3_la8w7"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3vtpv"]
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_ktebk"]
+material = SubResource("StandardMaterial3D_3vtpv")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_61s3f"]
 albedo_color = Color(1, 0.07999998, 0.07999998, 1)

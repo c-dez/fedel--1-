@@ -2,8 +2,6 @@ extends Area3D
 class_name BaseProjectile
 
 
-signal projectile_hit(target: Node)
-signal projectile_expired
 
 @export_group('Stats')
 @export var damage: int = 10
