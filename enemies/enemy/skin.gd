@@ -1,9 +1,10 @@
 extends MeshInstance3D
+class_name SkinEnemy
 
 
 @export_group('Hit flash')
 @export var flash_duration := 0.2
-@export var flash_color := Color.WHITE
+@export var flash_color := Color.RED
 
 @export var original_material: Material
 var flash_material: StandardMaterial3D

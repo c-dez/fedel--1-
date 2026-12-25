@@ -2,8 +2,13 @@
 
 [ext_resource type="Script" uid="uid://p3v6vhiiv0lx" path="res://enemies/amplificador/amplificador_ai.gd" id="1_u66is"]
 [ext_resource type="Script" uid="uid://drf5d7gu2llyr" path="res://enemies/amplificador/health_component.gd" id="1_wcvyu"]
+[ext_resource type="Script" uid="uid://bqs2j2xu0q87a" path="res://enemies/amplificador/skin.gd" id="2_y6mgq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jwqkg"]
+albedo_color = Color(0.30588236, 1, 1, 1)
 
 [sub_resource type="SphereMesh" id="SphereMesh_ktebk"]
+material = SubResource("StandardMaterial3D_jwqkg")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ktebk"]
 
@@ -11,11 +16,15 @@
 radius = 20.0
 
 [node name="Amplificador" type="CharacterBody3D" unique_id=376190591 groups=["enemy"]]
+collision_layer = 4
+collision_mask = 23
 script = ExtResource("1_u66is")
 
 [node name="Skin" type="MeshInstance3D" parent="." unique_id=407210690]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 mesh = SubResource("SphereMesh_ktebk")
+script = ExtResource("2_y6mgq")
+original_material = SubResource("StandardMaterial3D_jwqkg")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1263883015]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)

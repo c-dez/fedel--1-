@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bpplupp6kx8ye" path="res://Player/player.tscn" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://dhid15nxhsuop" path="res://test/test_turret/test_turret.tscn" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://b2g164kbbaxio" path="res://enemies/enemy/Enemy.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://bulssgrogop5d" path="res://enemies/amplificador/amplificador.tscn" id="5_lquwl"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -326,3 +327,6 @@ size = Vector3(6.152313, 22.09851, 9.475098)
 [node name="CSGBox3D10" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D" unique_id=1725884500]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.272079, 3.8931742, 50.707966)
 size = Vector3(6.152313, 6.649353, 9.475098)
+
+[node name="Amplificador" parent="." unique_id=376190591 instance=ExtResource("5_lquwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.629435, 0.4940889, 2.4904852)

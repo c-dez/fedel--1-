@@ -28,7 +28,7 @@ radius = 50.0
 
 [node name="Enemy" type="CharacterBody3D" unique_id=2037530835 groups=["enemy"]]
 collision_layer = 4
-collision_mask = 19
+collision_mask = 23
 script = ExtResource("1_61s3f")
 prefered_distance = 50.0
 min_distance = 2.0
@@ -40,7 +40,6 @@ projectile_scene = ExtResource("2_8tnym")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("CapsuleMesh_ktebk")
 script = ExtResource("3_0a6nj")
-flash_color = Color(1, 0.07999998, 0.07999998, 1)
 original_material = SubResource("StandardMaterial3D_3vtpv")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Skin" unique_id=577101524]
