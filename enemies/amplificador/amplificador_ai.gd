@@ -153,6 +153,6 @@ func validate_ally() -> void:
 		current_ally = null
 		return
 
-	if current_ally.health.current_health <= 0:
-		current_ally.remove_support()
+	if current_ally.health.current_health <= 10.:
+		# current_ally.remove_support()
 		current_ally = null
