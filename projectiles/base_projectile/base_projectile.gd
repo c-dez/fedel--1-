@@ -59,15 +59,18 @@ func launch(
 
 	
 func _on_body_entered(body: Node3D) -> void:
+
 	if body == shooter:
 		return
 
 
 	if body.is_in_group('enemy'):
-		body.health.take_damage(damage)
-		spawn_terrain_impact()
+		if is_instance_valid(body.health) :
 
-		queue_free()
+			body.health.take_damage(damage)
+			spawn_terrain_impact()
+
+			queue_free()
 
 	if body.is_in_group('player'):
 		# print('player hit')
@@ -103,5 +106,6 @@ func _on_area_entered(area: Area3D):
 	pass
 
 func _on_lifetime_timeout():
-	call_deferred('queue_free')
+	# call_deferred('queue_free')
+	queue_free()
 	pass

@@ -1,6 +1,7 @@
 extends Node
 class_name HealthComponent
 
+#usado para enemigos, player usa uno independiente
 signal took_damage
 signal died
 
@@ -14,6 +15,8 @@ func _ready() -> void:
 	died.connect(_on_died)
 
 func take_damage(ammount: int) -> void:
+	# if current_health <= 0:
+	# 	return
 	took_damage.emit()
 
 	current_health = maxi(current_health - ammount, 0)
@@ -27,4 +30,5 @@ func take_damage(ammount: int) -> void:
 
 	
 func _on_died() -> void:
+	owner.queue_free()
 	pass
