@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dmm27mdsp4tu5"]
+
+[ext_resource type="Script" uid="uid://cvx15axdfa3ac" path="res://enemies/stalker/health_component.gd" id="1_wo3g8"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ktebk"]
+radius = 1.0
+height = 4.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ktebk"]
+radius = 30.0
+
+[node name="Stalker" type="CharacterBody3D" unique_id=315741587]
+
+[node name="Skin" type="MeshInstance3D" parent="." unique_id=534933215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+mesh = SubResource("CapsuleMesh_ktebk")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1670672280]
+
+[node name="DetectionArea" type="Area3D" parent="." unique_id=1354322789]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea" unique_id=1025828146]
+visible = false
+shape = SubResource("SphereShape3D_ktebk")
+
+[node name="AttackArea" type="Area3D" parent="." unique_id=1791524360]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AttackArea" unique_id=1766145772]
+
+[node name="HealthComponent" type="Node" parent="." unique_id=106629457]
+script = ExtResource("1_wo3g8")
+metadata/_custom_type_script = "uid://cffcvjcmji4uf"
