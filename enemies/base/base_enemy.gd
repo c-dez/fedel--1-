@@ -33,6 +33,7 @@ func _ready() -> void:
     _set_max_health()
     _set_collision_layers()
     _set_signals()
+    connect('attack_player', on_attack_player)
 
     pass
     
@@ -56,6 +57,10 @@ func idle()->void:
             state = State.idle
 
 
+func on_attack_player(target:Node3D)->void:
+    print(name,' attacks ', target.name)
+
+
  # chase player
 const CHASE_FRAMES:int = 15
 var _chase_frames: int = 0
@@ -76,18 +81,20 @@ func chase_player(delta:float)->void:
     if _chase_frames >= CHASE_FRAMES:
       
 
-        if state != State.chase:
-            state = State.chase
+        if state == State.attack:
+            # se queda en ataque, al finalizar el ataque regresar a idle
+            velocity.x = 0.0
+            velocity.z = 0.0
+            return
 
         navigation.target_position = player.global_position
 
         var next_position = navigation.get_next_path_position()
-        var direction: Vector3 = (next_position - global_position).normalized()
+        var direction: Vector3 = (next_position - global_position)
         direction.y = .0
+        direction = direction.normalized()
 
-        # if state == State.attack:
-        #     navigation.navigation_finished()
-        #     return
+       
 
         if direction.length_squared() > .1:
             velocity.x = direction.x * move_speed
