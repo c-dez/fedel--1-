@@ -23,89 +23,89 @@ const IMPACT_WAVE: PackedScene = preload('res://projectiles/particles/terrain/gr
 # var collision_mask = 
 
 func _ready() -> void:
-	top_level = true
-	
-	body_entered.connect(_on_body_entered)
-	area_entered.connect(_on_area_entered)
-	get_tree().create_timer(lifetime).timeout.connect(_on_lifetime_timeout)
+    top_level = true
+    
+    body_entered.connect(_on_body_entered)
+    area_entered.connect(_on_area_entered)
+    get_tree().create_timer(lifetime).timeout.connect(_on_lifetime_timeout)
 
 
 func _physics_process(delta: float) -> void:
-	if not launched:
-		return
+    if not launched:
+        return
 
-	if gravity:
-		velocity.y -= gravity_strenght * delta
+    if gravity:
+        velocity.y -= gravity_strenght * delta
 
-	global_position += velocity * delta
+    global_position += velocity * delta
 
-	pass
+    pass
 
-	
+    
 func launch(
-	direction: Vector3,
-	source: Node3D = null,
-	speed_override: float = -1.0
+    direction: Vector3,
+    source: Node3D = null,
+    speed_override: float = -1.0
 ) -> void:
-	shooter = source
+    shooter = source
 
-	var projectile_speed = speed if speed_override < 0.0 else speed_override
+    var projectile_speed = speed if speed_override < 0.0 else speed_override
 
-	velocity = direction.normalized() * projectile_speed
+    velocity = direction.normalized() * projectile_speed
 
-	velocity.y += initial_vertical_velocity
+    velocity.y += initial_vertical_velocity
 
-	launched = true
+    launched = true
 
-	
+    
 func _on_body_entered(body: Node3D) -> void:
 
-	if body == shooter:
-		return
+    if body == shooter:
+        return
 
 
-	if body.is_in_group('enemy'):
-		if is_instance_valid(body.health) :
+    if body.is_in_group('enemy'):
+        if is_instance_valid(body.health) :
 
-			body.health.take_damage(damage)
-			spawn_terrain_impact()
+            body.health.take_damage(damage)
+            spawn_terrain_impact()
 
-			queue_free()
+            queue_free()
 
-	if body.is_in_group('player'):
-		# print('player hit')
-		body.health.take_damage(damage)
-		spawn_terrain_impact()
-		queue_free()
+    if body.is_in_group('player'):
+        # print('player hit')
+        body.health.take_damage(damage)
+        spawn_terrain_impact()
+        queue_free()
 
 
-	if body.is_in_group('terrain'):
-		spawn_terrain_impact()
-		spawn_wave_impact()
-		queue_free()
+    if body.is_in_group('terrain'):
+        spawn_terrain_impact()
+        spawn_wave_impact()
+        queue_free()
 
 
 func spawn_terrain_impact() -> void:
-	var impact = TERRAIN_IMPACT.instantiate()
-	get_tree().current_scene.add_child(impact)
-	impact.global_position = global_position
+    var impact = TERRAIN_IMPACT.instantiate()
+    get_tree().current_scene.add_child(impact)
+    impact.global_position = global_position
 
 
 func spawn_wave_impact() -> void:
-	var wave: Node3D = IMPACT_WAVE.instantiate()
-	get_tree().current_scene.add_child(wave)
-	wave.global_position = global_position
+    var wave: Node3D = IMPACT_WAVE.instantiate()
+    get_tree().current_scene.add_child(wave)
+    wave.global_position = global_position
 
 
 func _on_area_entered(area: Area3D):
-	if area.is_in_group('enemy'):
-		print('area entered: ', area.name)
+    if area.is_in_group('enemy'):
+        print('area entered: ', area.name)
 
-	spawn_terrain_impact()
+    spawn_terrain_impact()
 
-	pass
+    pass
 
 func _on_lifetime_timeout():
-	# call_deferred('queue_free')
-	queue_free()
-	pass
+    # call_deferred('queue_free')
+    queue_free()
+    pass

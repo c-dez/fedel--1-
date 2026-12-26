@@ -44,14 +44,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 shape = SubResource("CapsuleShape3D_at01k")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1670672280]
+debug_enabled = true
 
 [node name="DetectionArea" type="Area3D" parent="." unique_id=1354322789]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea" unique_id=1025828146]
-visible = false
 shape = SubResource("SphereShape3D_ktebk")
 
 [node name="AttackArea" type="Area3D" parent="." unique_id=1791524360]
+visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AttackArea" unique_id=1766145772]
 shape = SubResource("SphereShape3D_lquwl")
