@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-
+# BORRAR
 @export_group('Move')
 @export var move_speed := 6.
 @export var rotation_speed := 8.
@@ -27,7 +27,7 @@ func _ready() -> void:
     detection_area.connect('body_entered', _on_detection_area_body_entered)
     detection_area.connect('body_exited', _on_detection_area_body_exited)
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
     idle()
 
     move_and_slide()
