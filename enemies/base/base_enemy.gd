@@ -41,8 +41,8 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
     gravity(delta)
-    idle()
-    chase_player(delta)
+    # idle()
+    # chase_player(delta)
     move_and_slide()
 
     pass
