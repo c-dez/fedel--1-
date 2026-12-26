@@ -32,7 +32,7 @@ var _gravity: float = ProjectSettings.get_setting(
 @export var projectile_scene: PackedScene
 @export var projectile_speed := 25
 
-@export var projectile_damage := 1
+@export var atk_damage := 1
 
 
 @onready var nav: NavigationAgent3D = $NavigationEnemy
@@ -141,7 +141,7 @@ func shoot() -> void:
 
 	muzzle.add_child(p)
 	
-	p.damage = roundi(projectile_damage * damage_mult)
+	p.damage = roundi(atk_damage * damage_mult)
 	p.speed = projectile_speed
 	p.gravity_strenght = 0.
 	

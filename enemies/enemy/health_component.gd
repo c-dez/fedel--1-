@@ -5,8 +5,8 @@ class_name HealthComponent
 signal took_damage
 signal died
 
-@export var max_health: int = 100
-var current_health: int = 0
+var max_health: float = 0
+var current_health: float = 0
 
 func _ready() -> void:
 	current_health = max_health

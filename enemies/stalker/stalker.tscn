@@ -1,19 +1,47 @@
 [gd_scene format=3 uid="uid://dmm27mdsp4tu5"]
 
 [ext_resource type="Script" uid="uid://cvx15axdfa3ac" path="res://enemies/stalker/health_component.gd" id="1_wo3g8"]
+[ext_resource type="Script" uid="uid://qu06y681odb4" path="res://enemies/stalker/stalker.gd" id="1_x6q7c"]
+[ext_resource type="Script" uid="uid://c1q5ccmi76jgt" path="res://enemies/base/base_skin.gd" id="3_x6q7c"]
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_ktebk"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mqrr0"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_3b5d0"]
+material = SubResource("StandardMaterial3D_mqrr0")
+radius = 1.0
+height = 4.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_at01k"]
 radius = 1.0
 height = 4.0
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ktebk"]
 radius = 30.0
 
-[node name="Stalker" type="CharacterBody3D" unique_id=315741587]
+[sub_resource type="SphereShape3D" id="SphereShape3D_lquwl"]
 
-[node name="Skin" type="MeshInstance3D" parent="." unique_id=534933215]
+[node name="Stalker" type="CharacterBody3D" unique_id=315741587 node_paths=PackedStringArray("detection_area", "health", "navigation") groups=["enemy"]]
+collision_layer = 4
+collision_mask = 19
+script = ExtResource("1_x6q7c")
+detection_area = NodePath("DetectionArea")
+health = NodePath("HealthComponent")
+navigation = NodePath("NavigationAgent3D")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=106629457]
+script = ExtResource("1_wo3g8")
+metadata/_custom_type_script = "uid://cffcvjcmji4uf"
+
+[node name="Skin" type="MeshInstance3D" parent="." unique_id=1436995807]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
-mesh = SubResource("CapsuleMesh_ktebk")
+mesh = SubResource("CapsuleMesh_3b5d0")
+script = ExtResource("3_x6q7c")
+original_material = SubResource("StandardMaterial3D_mqrr0")
+metadata/_custom_type_script = "uid://c1q5ccmi76jgt"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1769154673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("CapsuleShape3D_at01k")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1670672280]
 
@@ -26,7 +54,4 @@ shape = SubResource("SphereShape3D_ktebk")
 [node name="AttackArea" type="Area3D" parent="." unique_id=1791524360]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AttackArea" unique_id=1766145772]
-
-[node name="HealthComponent" type="Node" parent="." unique_id=106629457]
-script = ExtResource("1_wo3g8")
-metadata/_custom_type_script = "uid://cffcvjcmji4uf"
+shape = SubResource("SphereShape3D_lquwl")

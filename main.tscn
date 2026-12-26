@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dhid15nxhsuop" path="res://test/test_turret/test_turret.tscn" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://b2g164kbbaxio" path="res://enemies/enemy/Enemy.tscn" id="4_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://bulssgrogop5d" path="res://enemies/amplificador/amplificador.tscn" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://dmm27mdsp4tu5" path="res://enemies/stalker/stalker.tscn" id="6_7mycd"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -235,13 +236,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.920876, 3.7929058, 145.19
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95.21905, 3.7929058, 164.61078)
 
 [node name="Player" parent="." unique_id=873849799 instance=ExtResource("2_h2yge")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 2.2410622, 0)
-
-[node name="TestTurret" parent="." unique_id=2106770395 instance=ExtResource("3_h2yge")]
-transform = Transform3D(1, 0, 0, 0, 0.9934768, -0.11403415, 0, 0.11403415, 0.9934768, 2.2170131, 1.1213756, 8.3658695)
-
-[node name="Enemy" parent="." unique_id=2037530835 instance=ExtResource("4_1bvp3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.696791, 1.0177608, -8.944661)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1191746027]
 navigation_mesh = SubResource("NavigationMesh_ktebk")
@@ -327,5 +322,18 @@ size = Vector3(6.152313, 22.09851, 9.475098)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.272079, 3.8931742, 50.707966)
 size = Vector3(6.152313, 6.649353, 9.475098)
 
-[node name="Amplificador" parent="." unique_id=376190591 instance=ExtResource("5_lquwl")]
+[node name="Enemies" type="Node3D" parent="." unique_id=1575441535]
+process_mode = 4
+physics_interpolation_mode = 2
+visible = false
+
+[node name="TestTurret" parent="Enemies" unique_id=2106770395 instance=ExtResource("3_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 0.9934768, -0.11403415, 0, 0.11403415, 0.9934768, 2.2170131, 1.1213756, 8.3658695)
+
+[node name="Enemy" parent="Enemies" unique_id=2037530835 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
+
+[node name="Amplificador" parent="Enemies" unique_id=376190591 instance=ExtResource("5_lquwl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.629435, 0.4940889, 2.4904852)
+
+[node name="Stalker" parent="." unique_id=315741587 instance=ExtResource("6_7mycd")]
