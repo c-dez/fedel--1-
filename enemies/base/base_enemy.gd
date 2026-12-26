@@ -14,6 +14,7 @@ signal attack_player
 @export var detection_area: Area3D
 @export var health: HealthComponent
 @export var navigation: NavigationAgent3D
+@export var state_machine :StateMachine
 
 #stats mult
 var damage_mult: float = 1.0

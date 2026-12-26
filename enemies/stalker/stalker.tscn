@@ -11,6 +11,12 @@ material = SubResource("StandardMaterial3D_mqrr0")
 radius = 1.0
 height = 4.0
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_latbv"]
+albedo_color = Color(1, 0.06999999, 0.06999999, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ktebk"]
+material = SubResource("StandardMaterial3D_latbv")
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_at01k"]
 radius = 1.0
 height = 4.0
@@ -27,8 +33,6 @@ collision_layer = 4
 collision_mask = 19
 script = ExtResource("1_x6q7c")
 charge_range = 20.0
-charge_duration = 1.5
-recovery_time = 4.0
 atk_range = 20.0
 detection_area = NodePath("DetectionArea")
 health = NodePath("HealthComponent")
@@ -44,6 +48,10 @@ mesh = SubResource("CapsuleMesh_3b5d0")
 script = ExtResource("3_x6q7c")
 original_material = SubResource("StandardMaterial3D_mqrr0")
 metadata/_custom_type_script = "uid://c1q5ccmi76jgt"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Skin" unique_id=854705308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6157441, 1.023632)
+mesh = SubResource("BoxMesh_ktebk")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1769154673]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
