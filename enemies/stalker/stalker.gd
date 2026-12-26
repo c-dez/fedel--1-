@@ -21,21 +21,13 @@ enum ChargeState {
 
 var charge_state := ChargeState.none
 
-func on_attack_player(target: Node3D) -> void:
-    if charge_state != ChargeState.none:
-        return
-
-
-    charge_direction = target.global_position - global_position
-    charge_direction.y = 0.0
-    charge_direction = charge_direction.normalized()
-
-    charge_timer = charge_prepare_time
-    charge_state = ChargeState.preparing
+@onready var attack_area: Area3D = $AttackArea
+var has_hit_player: bool = false
 
 
 func _ready() -> void:
     super._ready()
+    attack_area.body_entered.connect(_on_attack_area_body_entered)
   
 
 func _physics_process(delta: float) -> void:
@@ -53,14 +45,18 @@ func _physics_process(delta: float) -> void:
             
             if charge_timer <= 0.0:
                 charge_state = ChargeState.charging
-
                 charge_timer = charge_duration
+
+                has_hit_player = false
+                attack_area.monitoring = true
         ChargeState.charging:
             velocity.x = charge_direction.x * charge_speed
             velocity.z = charge_direction.z * charge_speed
             if charge_timer <= 0.0:
                 charge_state = ChargeState.recovery
                 charge_timer = recovery_time
+
+                attack_area.monitoring = false
         ChargeState.recovery:
                 velocity.x = 0.0
                 velocity.z = 0.0
@@ -68,4 +64,30 @@ func _physics_process(delta: float) -> void:
                 if charge_timer <= 0.0:
                     charge_state = ChargeState.none
                     state = State.idle
-                
+
+
+func _on_attack_area_body_entered(body: Player) -> void:
+    if charge_state != ChargeState.charging:
+        return
+
+    if has_hit_player:
+        return
+
+    if body.is_in_group('player'):
+        body.health.take_damage(
+            roundi(atk_damage * damage_mult)
+        )
+        has_hit_player = true
+
+
+func on_attack_player(target: Node3D) -> void:
+    if charge_state != ChargeState.none:
+        return
+
+
+    charge_direction = target.global_position - global_position
+    charge_direction.y = 0.0
+    charge_direction = charge_direction.normalized()
+
+    charge_timer = charge_prepare_time
+    charge_state = ChargeState.preparing

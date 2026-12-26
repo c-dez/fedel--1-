@@ -18,12 +18,17 @@ height = 4.0
 [sub_resource type="SphereShape3D" id="SphereShape3D_ktebk"]
 radius = 60.0
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_lquwl"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ktebk"]
+radius = 1.5
+height = 4.0
 
 [node name="Stalker" type="CharacterBody3D" unique_id=315741587 node_paths=PackedStringArray("detection_area", "health", "navigation") groups=["enemy"]]
 collision_layer = 4
 collision_mask = 19
 script = ExtResource("1_x6q7c")
+charge_range = 20.0
+charge_duration = 1.5
+recovery_time = 4.0
 atk_range = 20.0
 detection_area = NodePath("DetectionArea")
 health = NodePath("HealthComponent")
@@ -48,12 +53,18 @@ shape = SubResource("CapsuleShape3D_at01k")
 debug_enabled = true
 
 [node name="DetectionArea" type="Area3D" parent="." unique_id=1354322789]
+collision_layer = 0
+collision_mask = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea" unique_id=1025828146]
 shape = SubResource("SphereShape3D_ktebk")
 
 [node name="AttackArea" type="Area3D" parent="." unique_id=1791524360]
-visible = false
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="AttackArea" unique_id=1766145772]
-shape = SubResource("SphereShape3D_lquwl")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AttackArea" unique_id=1015577715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("CapsuleShape3D_ktebk")
