@@ -8,7 +8,7 @@ signal attack_player
 @export var atk_damage: float = 1.0
 @export var atk_speed: float = 2.0
 @export var atk_range: float = 10.0
-@export var rotation_speed :float = 8.0
+@export var rotation_speed: float = 8.0
 
 @export_group('onready nodes')
 @export var detection_area: Area3D
@@ -27,7 +27,7 @@ enum State {
     attack
 
 }
-var state:= State.idle
+var state := State.idle
 
 func _ready() -> void:
     _set_max_health()
@@ -48,7 +48,7 @@ func _physics_process(delta: float) -> void:
 
 
 # idle
-func idle()->void:
+func idle() -> void:
     if player == null or not is_instance_valid(player):
         velocity.x = 0.
         velocity.z = 0.
@@ -57,20 +57,18 @@ func idle()->void:
             state = State.idle
 
 
-func on_attack_player(target:Node3D)->void:
-    print(name,' attacks ', target.name)
+func on_attack_player(target: Node3D) -> void:
+    print(name, ' attacks ', target.name)
 
 
  # chase player
-const CHASE_FRAMES:int = 15
+const CHASE_FRAMES: int = 15
 var _chase_frames: int = 0
-func chase_player(delta:float)->void:
+func chase_player(delta: float) -> void:
     if player == null:
         return
 
     if global_position.distance_to(player.global_position) <= atk_range:
-        velocity.x = 0.
-        velocity.z = 0.
         if state != State.attack:
             state = State.attack
             attack_player.emit(player)
@@ -79,8 +77,6 @@ func chase_player(delta:float)->void:
     _chase_frames += 1
 
     if _chase_frames >= CHASE_FRAMES:
-      
-
         if state == State.attack:
             # se queda en ataque, al finalizar el ataque regresar a idle
             velocity.x = 0.0
@@ -95,7 +91,6 @@ func chase_player(delta:float)->void:
         direction = direction.normalized()
 
        
-
         if direction.length_squared() > .1:
             velocity.x = direction.x * move_speed
             velocity.z = direction.z * move_speed
@@ -112,7 +107,7 @@ func chase_player(delta:float)->void:
             velocity.x = 0.
             velocity.z = 0.
 
-        _chase_frames = CHASE_FRAMES  
+        _chase_frames = CHASE_FRAMES
 
 
 # health
