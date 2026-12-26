@@ -4,14 +4,14 @@ extends State
 
 @onready var sm:StalkerStateMachine = get_parent()
 
+const CHASE_FRAMES:= 15.0
+var _chase_frames := 0.0
 
 func enter() -> void:
     # print(self)
     pass
 
 
-const CHASE_FRAMES:= 15.0
-var _chase_frames := 0.0
 func physics_process(_delta: float) -> void:
     if sm.stalker.player == null:
         change_state_to.emit(self, 'idle')
