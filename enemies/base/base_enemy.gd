@@ -1,7 +1,6 @@
 extends CharacterBody3D
 class_name BaseEnemyBody
 
-signal attack_player
 @export_group('basic stats')
 @export var move_speed: float = 3.0
 @export var max_health: float = 100.0
@@ -14,7 +13,7 @@ signal attack_player
 @export var detection_area: Area3D
 @export var health: HealthComponent
 @export var navigation: NavigationAgent3D
-@export var state_machine :StateMachine
+@export var state_machine: StateMachine
 
 #stats mult
 var damage_mult: float = 1.0
@@ -34,81 +33,15 @@ func _ready() -> void:
     _set_max_health()
     _set_collision_layers()
     _set_signals()
-    connect('attack_player', on_attack_player)
 
     pass
     
 
 func _physics_process(delta: float) -> void:
     gravity(delta)
-    # idle()
-    # chase_player(delta)
     move_and_slide()
 
     pass
-
-
-# idle
-func idle() -> void:
-    if player == null or not is_instance_valid(player):
-        velocity.x = 0.
-        velocity.z = 0.
-
-        if state != State.idle:
-            state = State.idle
-
-
-func on_attack_player(target: Node3D) -> void:
-    print(name, ' attacks ', target.name)
-
-
- # chase player
-const CHASE_FRAMES: int = 15
-var _chase_frames: int = 0
-func chase_player(delta: float) -> void:
-    if player == null:
-        return
-
-    if global_position.distance_to(player.global_position) <= atk_range:
-        if state != State.attack:
-            state = State.attack
-            attack_player.emit(player)
-        return
-
-    _chase_frames += 1
-
-    if _chase_frames >= CHASE_FRAMES:
-        if state == State.attack:
-            # se queda en ataque, al finalizar el ataque regresar a idle
-            velocity.x = 0.0
-            velocity.z = 0.0
-            return
-
-        navigation.target_position = player.global_position
-
-        var next_position = navigation.get_next_path_position()
-        var direction: Vector3 = (next_position - global_position)
-        direction.y = .0
-        direction = direction.normalized()
-
-       
-        if direction.length_squared() > .1:
-            velocity.x = direction.x * move_speed
-            velocity.z = direction.z * move_speed
-
-            var target_angle := atan2(direction.x, direction.z)
-
-            rotation.y = lerp_angle(
-                rotation.y,
-                target_angle,
-                rotation_speed * delta
-            )
-
-        else:
-            velocity.x = 0.
-            velocity.z = 0.
-
-        _chase_frames = CHASE_FRAMES
 
 
 # health
