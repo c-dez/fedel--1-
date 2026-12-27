@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://b2csr2w0a174d"]
+
+[ext_resource type="Script" uid="uid://b6rlnabyfir51" path="res://enemies/controlador/controlador.gd" id="1_4e0e3"]
+[ext_resource type="Script" uid="uid://c1q5ccmi76jgt" path="res://enemies/_base/base_skin.gd" id="2_n2emr"]
+[ext_resource type="Script" uid="uid://d03i4ucdaaxw8" path="res://enemies/controlador/health_component.gd" id="3_1frwl"]
+[ext_resource type="Script" uid="uid://d2a6lufse3ybd" path="res://enemies/controlador/state_machine.gd" id="4_ps37m"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_latbv"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ktebk"]
+material = SubResource("StandardMaterial3D_latbv")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ey2wc"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ktebk"]
+radius = 15.0
+
+[node name="Controlador" type="CharacterBody3D" unique_id=548940768]
+script = ExtResource("1_4e0e3")
+
+[node name="BaseSkin" type="MeshInstance3D" parent="." unique_id=145164195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_ktebk")
+script = ExtResource("2_n2emr")
+original_material = SubResource("StandardMaterial3D_latbv")
+metadata/_custom_type_script = "uid://c1q5ccmi76jgt"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1319870028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_ey2wc")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1583952437]
+
+[node name="DetectionArea" type="Area3D" parent="." unique_id=1405984658]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea" unique_id=118671703]
+shape = SubResource("SphereShape3D_ktebk")
+
+[node name="HeadTarget" type="Marker3D" parent="." unique_id=443258322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.90399027, 0.63372517)
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1343447971]
+script = ExtResource("3_1frwl")
+metadata/_custom_type_script = "uid://cffcvjcmji4uf"
+
+[node name="StateMachine" type="Node" parent="." unique_id=1757746506]
+script = ExtResource("4_ps37m")
+metadata/_custom_type_script = "uid://dvskwfg0et0df"

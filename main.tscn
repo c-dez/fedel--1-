@@ -332,6 +332,7 @@ transform = Transform3D(1, 0, 0, 0, 0.9934768, -0.11403415, 0, 0.11403415, 0.993
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
 
 [node name="Amplificador" parent="Enemies" unique_id=376190591 instance=ExtResource("5_lquwl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.629435, 0.4940889, 2.4904852)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2237678, 0.4940889, 2.4904852)
 
 [node name="Stalker" parent="." unique_id=315741587 instance=ExtResource("6_7mycd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71521616, 0)

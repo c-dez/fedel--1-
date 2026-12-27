@@ -24,7 +24,6 @@ var player: CharacterBody3D = null
 
 func _ready() -> void:
     _set_max_health()
-    # _set_collision_layers()
     _set_signals()
 
     pass
@@ -93,7 +92,3 @@ func _on_detection_area_body_exited(body: Node3D) -> void:
         player = null
 
 
-#layers?
-func _set_collision_layers() -> void:
-    collision_layer = 4
-    collision_mask = 1 | 2 | 4 | 16

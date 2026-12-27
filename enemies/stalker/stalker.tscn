@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cvx15axdfa3ac" path="res://enemies/stalker/health_component.gd" id="1_wo3g8"]
 [ext_resource type="Script" uid="uid://qu06y681odb4" path="res://enemies/stalker/stalker.gd" id="1_x6q7c"]
-[ext_resource type="Script" uid="uid://c1q5ccmi76jgt" path="res://enemies/base/base_skin.gd" id="3_x6q7c"]
+[ext_resource type="Script" uid="uid://c1q5ccmi76jgt" path="res://enemies/_base/base_skin.gd" id="3_x6q7c"]
 [ext_resource type="Script" uid="uid://v85rp7qin88k" path="res://enemies/stalker/states/state_machine.gd" id="4_uyrku"]
 [ext_resource type="Script" uid="uid://d0taqyklvey6c" path="res://enemies/stalker/states/idle.gd" id="5_2p2kp"]
 [ext_resource type="Script" uid="uid://c75ob7uwvjq8h" path="res://enemies/stalker/states/chase.gd" id="6_vjjt6"]
@@ -38,7 +38,7 @@ size = Vector3(3.095, 3.405, 3)
 
 [node name="Stalker" type="CharacterBody3D" unique_id=315741587 node_paths=PackedStringArray("detection_area", "health", "navigation", "state_machine") groups=["enemy"]]
 collision_layer = 4
-collision_mask = 19
+collision_mask = 23
 script = ExtResource("1_x6q7c")
 charge_range = 20.0
 move_speed = 20.0
