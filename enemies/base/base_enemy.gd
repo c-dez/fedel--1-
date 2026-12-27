@@ -9,7 +9,7 @@ class_name BaseEnemyBody
 @export var atk_range: float = 10.0
 @export var rotation_speed: float = 8.0
 
-@export_group('onready nodes')
+@export_group('On ready nodes')
 @export var detection_area: Area3D
 @export var health: HealthComponent
 @export var navigation: NavigationAgent3D
@@ -21,13 +21,6 @@ var defense_mult: float = 1.0
 var attack_speed_mult: float = 1.
 var player: CharacterBody3D = null
 
-enum State {
-    idle,
-    chase,
-    attack
-
-}
-var state := State.idle
 
 func _ready() -> void:
     _set_max_health()
@@ -42,6 +35,26 @@ func _physics_process(delta: float) -> void:
     move_and_slide()
 
     pass
+
+
+func face_target(target: Node3D, delta: float) -> void:
+    if target == null or not is_instance_valid(target):
+        return
+
+    var direction: Vector3 = target.global_position - global_position
+    direction.y = 0.0
+    direction = direction.normalized()
+
+    var target_angle := atan2(
+        direction.x,
+        direction.z
+    )
+
+    rotation.y = lerp_angle(
+        rotation.y,
+        target_angle,
+        rotation_speed * delta
+    )
 
 
 # health
@@ -80,7 +93,7 @@ func _on_detection_area_body_exited(body: Node3D) -> void:
         player = null
 
 
-#layers
+#layers?
 func _set_collision_layers() -> void:
     collision_layer = 4
     collision_mask = 1 | 2 | 4 | 16
