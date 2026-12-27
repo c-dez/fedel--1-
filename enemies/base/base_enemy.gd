@@ -24,7 +24,7 @@ var player: CharacterBody3D = null
 
 func _ready() -> void:
     _set_max_health()
-    _set_collision_layers()
+    # _set_collision_layers()
     _set_signals()
 
     pass

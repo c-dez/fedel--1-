@@ -27,6 +27,8 @@ radius = 50.0
 [sub_resource type="SphereShape3D" id="SphereShape3D_latbv"]
 
 [node name="Enemy" type="CharacterBody3D" unique_id=2037530835 groups=["enemy"]]
+collision_layer = 4
+collision_mask = 19
 script = ExtResource("1_61s3f")
 projectile_scene = ExtResource("2_8tnym")
 
