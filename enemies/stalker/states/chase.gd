@@ -8,7 +8,7 @@ const CHASE_FRAMES := 15.0
 var _chase_frames := 0.0
 
 func enter() -> void:
-    print(self)
+    # print(self)
     pass
 
 
@@ -36,7 +36,7 @@ func physics_process(_delta: float) -> void:
             sm.stalker.velocity.x = direction.x * sm.stalker.move_speed
             sm.stalker.velocity.z = direction.z * sm.stalker.move_speed
 
-            sm.stalker.face_target(sm.stalker.player, _delta)
+            sm.stalker.face_target(_delta)
 
         _chase_frames = CHASE_FRAMES
 

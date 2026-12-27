@@ -36,12 +36,12 @@ func _physics_process(delta: float) -> void:
 
     pass
 
-
-func face_target(target: Node3D, delta: float) -> void:
-    if target == null or not is_instance_valid(target):
+## Usada para rotar en direccion de player,default es player, se pue4de cambiar a cualquier Character
+func face_target(delta: float,_player: CharacterBody3D = player, ) -> void:
+    if _player == null or not is_instance_valid(_player):
         return
 
-    var direction: Vector3 = target.global_position - global_position
+    var direction: Vector3 = _player.global_position - global_position
     direction.y = 0.0
     direction = direction.normalized()
 

@@ -1,3 +1,5 @@
 extends StateMachine
+class_name StalkerStateMachine
 
-@onready var this_enemy :BaseEnemyBody = owner
+@onready var stalker:Stalker = owner
+
