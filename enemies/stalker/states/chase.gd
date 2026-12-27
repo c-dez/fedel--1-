@@ -18,7 +18,8 @@ func physics_process(_delta: float) -> void:
         return
     
     if sm.stalker.global_position.distance_to(sm.stalker.player.global_position) <= sm.stalker.atk_range:
-        change_state_to.emit(self, 'attack')
+        # change_state_to.emit(self, 'attack')
+        change_state_to.emit(self, 'selectattack')
         return
 
     _chase_frames += 1

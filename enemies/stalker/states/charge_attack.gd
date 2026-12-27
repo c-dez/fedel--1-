@@ -14,7 +14,7 @@ var player_direction: Vector3
 var charge_timer: float = 0.
 
 func enter() -> void:
-    print(self)
+    # print(self)
     charge_timer = sm.stalker.charge_prepare_time
     set_player_direction()
     charge_state = ChargeState.preparing
@@ -29,7 +29,6 @@ func charge_attack(delta: float) -> void:
         return
 
     charge_timer -= delta
-    print(charge_state)
     match charge_state:
         ChargeState.preparing:
             sm.stalker.velocity.x = 0.

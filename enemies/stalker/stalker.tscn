@@ -6,7 +6,8 @@
 [ext_resource type="Script" uid="uid://v85rp7qin88k" path="res://enemies/stalker/states/state_machine.gd" id="4_uyrku"]
 [ext_resource type="Script" uid="uid://d0taqyklvey6c" path="res://enemies/stalker/states/idle.gd" id="5_2p2kp"]
 [ext_resource type="Script" uid="uid://c75ob7uwvjq8h" path="res://enemies/stalker/states/chase.gd" id="6_vjjt6"]
-[ext_resource type="Script" uid="uid://jy7y84wantga" path="res://enemies/stalker/states/attack.gd" id="7_n2un6"]
+[ext_resource type="Script" uid="uid://civ8jp3tayt5j" path="res://enemies/stalker/states/select_attack.gd" id="7_2p2kp"]
+[ext_resource type="Script" uid="uid://jy7y84wantga" path="res://enemies/stalker/states/charge_attack.gd" id="7_n2un6"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mqrr0"]
 
@@ -94,6 +95,10 @@ metadata/_custom_type_script = "uid://bjhk7q5skhk76"
 script = ExtResource("6_vjjt6")
 metadata/_custom_type_script = "uid://bjhk7q5skhk76"
 
-[node name="Attack" type="Node" parent="StateMachine" unique_id=2029200464]
+[node name="SelectAttack" type="Node" parent="StateMachine" unique_id=808071136]
+script = ExtResource("7_2p2kp")
+metadata/_custom_type_script = "uid://bjhk7q5skhk76"
+
+[node name="ChargeAttack" type="Node" parent="StateMachine" unique_id=2029200464]
 script = ExtResource("7_n2un6")
 metadata/_custom_type_script = "uid://bjhk7q5skhk76"
