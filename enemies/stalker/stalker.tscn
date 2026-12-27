@@ -34,13 +34,14 @@ radius = 60.0
 size = Vector3(2.79, 3.85, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ktebk"]
-size = Vector3(3.095, 3.405, 4)
+size = Vector3(3.095, 3.405, 3)
 
 [node name="Stalker" type="CharacterBody3D" unique_id=315741587 node_paths=PackedStringArray("detection_area", "health", "navigation", "state_machine") groups=["enemy"]]
 collision_layer = 4
 collision_mask = 19
 script = ExtResource("1_x6q7c")
 charge_range = 20.0
+move_speed = 20.0
 atk_range = 20.0
 detection_area = NodePath("DetectionArea")
 health = NodePath("HealthComponent")
@@ -93,7 +94,7 @@ monitoring = false
 monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CloseAttackArea" unique_id=1100874516]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7334247, 2.9092536)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7334247, 2.2250495)
 shape = SubResource("BoxShape3D_ktebk")
 
 [node name="StateMachine" type="Node" parent="." unique_id=1081594041]
@@ -118,4 +119,8 @@ metadata/_custom_type_script = "uid://bjhk7q5skhk76"
 
 [node name="CloseAttack" type="Node" parent="StateMachine" unique_id=1260929557]
 script = ExtResource("9_vjjt6")
+approach_speed = 20.0
 metadata/_custom_type_script = "uid://bjhk7q5skhk76"
+
+[node name="HeadTarget" type="Marker3D" parent="." unique_id=818175189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1767426, 0)

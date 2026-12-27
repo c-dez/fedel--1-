@@ -323,9 +323,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.272079, 3.8931742, 50.707
 size = Vector3(6.152313, 6.649353, 9.475098)
 
 [node name="Enemies" type="Node3D" parent="." unique_id=1575441535]
-process_mode = 4
 physics_interpolation_mode = 2
-visible = false
 
 [node name="TestTurret" parent="Enemies" unique_id=2106770395 instance=ExtResource("3_h2yge")]
 transform = Transform3D(1, 0, 0, 0, 0.9934768, -0.11403415, 0, 0.11403415, 0.9934768, 2.2170131, 1.1213756, 8.3658695)

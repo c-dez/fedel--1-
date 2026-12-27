@@ -84,7 +84,7 @@ func recovery(delta: float) -> void:
 
 func execute_attack(delta: float) -> void:
     timer -= delta
-
+    sm.stalker.face_target(delta)
     if timer <= .0:
         attack_area.monitoring = false
         phase = AttackPhase.recovery

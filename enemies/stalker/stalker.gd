@@ -13,6 +13,7 @@ class_name Stalker
 
 @onready var attack_area: Area3D = $AttackArea
 @onready var close_attack_area: Area3D = $CloseAttackArea
+@onready var head_target = $HeadTarget
 var has_hit_player: bool = false
 
 
