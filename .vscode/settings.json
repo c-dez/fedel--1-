@@ -1,5 +1,7 @@
 {
-    "godotTools.editorPath.godot4": "/mnt/HHD/code/compilations/godot.linuxbsd.editor.x86_64",
+    // "godotTools.editorPath.godot4": "/mnt/HHD/code/compilations/godot.linuxbsd.editor.x86_64",
+    "godotTools.editorPath.godot4": "/usr/bin/godot",
+
     "files.exclude": {
         // "**/.git": true,
         // "**/.svn": true,

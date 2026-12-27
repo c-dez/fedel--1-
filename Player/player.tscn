@@ -31,7 +31,7 @@ albedo_color = Color(1, 0.39215687, 1, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_ktebk"]
 material = SubResource("StandardMaterial3D_latbv")
-size = Vector3(1, 1, 0.3310547)
+size = Vector3(0.4847412, 1, 0.3310547)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gu6f8"]
 render_priority = 0
@@ -72,19 +72,18 @@ metadata/_edit_lock_ = true
 
 [node name="Skin" type="Node3D" parent="." unique_id=126926802]
 unique_name_in_owner = true
-metadata/_edit_lock_ = true
 
 [node name="Mesh" type="MeshInstance3D" parent="Skin" unique_id=14726940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 visible = false
 mesh = SubResource("CapsuleMesh_ktebk")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Skin/Mesh" unique_id=657584417]
-transform = Transform3D(1, 0, 0, 0, 0.3067053, 0, 0, 0, 1, 0, 0.44711077, -0.33447266)
+transform = Transform3D(1, 0, 0, 0, 0.3067053, 0, 0, 0, 1, 0.008972168, 0.44711077, -0.33447266)
 mesh = SubResource("BoxMesh_ktebk")
 
 [node name="model_test" parent="Skin" unique_id=257878597 instance=ExtResource("2_pisgm")]
 transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, 0, 0)
-visible = false
 
 [node name="StateLabel" type="Label" parent="." unique_id=1516170203]
 unique_name_in_owner = true
@@ -152,6 +151,7 @@ unique_name_in_owner = true
 
 [node name="FPCamera" parent="." unique_id=381484630 instance=ExtResource("14_gu6f8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.52, 0)
+normal_camera_position = Vector3(0, 1.5, -0.7)
 
 [node name="PlayerUI" type="CanvasLayer" parent="." unique_id=733361650]
 script = ExtResource("14_dkpta")

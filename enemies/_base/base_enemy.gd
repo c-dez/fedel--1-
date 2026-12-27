@@ -26,6 +26,7 @@ func _ready() -> void:
     _set_max_health()
     _set_signals()
 
+
     pass
     
 
@@ -35,8 +36,17 @@ func _physics_process(delta: float) -> void:
 
     pass
 
+
+# geters
+func get_player_position() -> Vector3:
+    if player == null or not is_instance_valid(player):
+        return Vector3.ZERO
+
+    return player.global_position
+    
+
 ## Usada para rotar en direccion de player,default es player, se pue4de cambiar a cualquier Character
-func face_target(delta: float,_player: CharacterBody3D = player, ) -> void:
+func face_target(delta: float, _player: CharacterBody3D = player, ) -> void:
     if _player == null or not is_instance_valid(_player):
         return
 
@@ -66,6 +76,9 @@ func gravity(delta: float) -> void:
     if not is_on_floor():
         velocity += get_gravity() * delta
 
+    
+
+
 # multipliers
 func apply_support_buff() -> void:
     damage_mult = 2.
@@ -90,5 +103,3 @@ func _on_detection_area_body_entered(body: Node3D) -> void:
 func _on_detection_area_body_exited(body: Node3D) -> void:
     if body == player:
         player = null
-
-

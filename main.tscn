@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://b2g164kbbaxio" path="res://enemies/enemy/Enemy.tscn" id="4_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://bulssgrogop5d" path="res://enemies/amplificador/amplificador.tscn" id="5_lquwl"]
 [ext_resource type="PackedScene" uid="uid://dmm27mdsp4tu5" path="res://enemies/stalker/stalker.tscn" id="6_7mycd"]
+[ext_resource type="PackedScene" uid="uid://b2csr2w0a174d" path="res://enemies/controlador/controlador.tscn" id="7_272bh"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -236,7 +237,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.920876, 3.7929058, 145.19
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95.21905, 3.7929058, 164.61078)
 
 [node name="Player" parent="." unique_id=873849799 instance=ExtResource("2_h2yge")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.696791, 1.0177608, -8.944661)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.696791, 1.0177608, -76.36545)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1191746027]
 navigation_mesh = SubResource("NavigationMesh_ktebk")
@@ -334,5 +335,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
 [node name="Amplificador" parent="Enemies" unique_id=376190591 instance=ExtResource("5_lquwl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2237678, 0.4940889, 2.4904852)
 
-[node name="Stalker" parent="." unique_id=315741587 instance=ExtResource("6_7mycd")]
+[node name="Stalker" parent="Enemies" unique_id=315741587 instance=ExtResource("6_7mycd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71521616, 0)
+
+[node name="Controlador" parent="Enemies" unique_id=548940768 instance=ExtResource("7_272bh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.462298, 7, -60.84745)

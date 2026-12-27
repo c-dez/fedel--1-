@@ -4,8 +4,10 @@
 [ext_resource type="Script" uid="uid://c1q5ccmi76jgt" path="res://enemies/_base/base_skin.gd" id="2_n2emr"]
 [ext_resource type="Script" uid="uid://d03i4ucdaaxw8" path="res://enemies/controlador/health_component.gd" id="3_1frwl"]
 [ext_resource type="Script" uid="uid://d2a6lufse3ybd" path="res://enemies/controlador/state_machine.gd" id="4_ps37m"]
+[ext_resource type="Script" uid="uid://dkouvqpevbm0a" path="res://enemies/controlador/states/idle.gd" id="5_n2emr"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_latbv"]
+albedo_color = Color(0.86355853, 0.00079627516, 0.8965154, 1)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_ktebk"]
 material = SubResource("StandardMaterial3D_latbv")
@@ -13,10 +15,16 @@ material = SubResource("StandardMaterial3D_latbv")
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ey2wc"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ktebk"]
-radius = 15.0
+radius = 50.0
 
-[node name="Controlador" type="CharacterBody3D" unique_id=548940768]
+[node name="Controlador" type="CharacterBody3D" unique_id=548940768 node_paths=PackedStringArray("detection_area", "health", "navigation", "state_machine") groups=["enemy"]]
+collision_layer = 4
+collision_mask = 23
 script = ExtResource("1_4e0e3")
+detection_area = NodePath("DetectionArea")
+health = NodePath("HealthComponent")
+navigation = NodePath("NavigationAgent3D")
+state_machine = NodePath("StateMachine")
 
 [node name="BaseSkin" type="MeshInstance3D" parent="." unique_id=145164195]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -32,6 +40,8 @@ shape = SubResource("CapsuleShape3D_ey2wc")
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1583952437]
 
 [node name="DetectionArea" type="Area3D" parent="." unique_id=1405984658]
+collision_layer = 0
+collision_mask = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea" unique_id=118671703]
 shape = SubResource("SphereShape3D_ktebk")
@@ -46,3 +56,7 @@ metadata/_custom_type_script = "uid://cffcvjcmji4uf"
 [node name="StateMachine" type="Node" parent="." unique_id=1757746506]
 script = ExtResource("4_ps37m")
 metadata/_custom_type_script = "uid://dvskwfg0et0df"
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1053240974]
+script = ExtResource("5_n2emr")
+metadata/_custom_type_script = "uid://bjhk7q5skhk76"
