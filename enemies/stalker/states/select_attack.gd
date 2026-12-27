@@ -12,4 +12,4 @@ func enter() -> void:
 
 
 func process(_delta: float) -> void:
-    change_state_to.emit(self, 'chargeattack')
+    change_state_to.emit(self, 'closeattack')

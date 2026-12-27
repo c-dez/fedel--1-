@@ -37,6 +37,7 @@ func _on_attack_area_body_entered(body: Player) -> void:
         )
         has_hit_player = true
 
+
 func _on_close_attack_area_body_entered(body: Player) -> void:
     if has_hit_player:
         return

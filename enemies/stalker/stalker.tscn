@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://c75ob7uwvjq8h" path="res://enemies/stalker/states/chase.gd" id="6_vjjt6"]
 [ext_resource type="Script" uid="uid://civ8jp3tayt5j" path="res://enemies/stalker/states/select_attack.gd" id="7_2p2kp"]
 [ext_resource type="Script" uid="uid://jy7y84wantga" path="res://enemies/stalker/states/charge_attack.gd" id="7_n2un6"]
+[ext_resource type="Script" uid="uid://dyvvkvevwpmif" path="res://enemies/stalker/states/close_attack.gd" id="9_vjjt6"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mqrr0"]
 
@@ -29,9 +30,11 @@ height = 4.0
 [sub_resource type="SphereShape3D" id="SphereShape3D_ktebk"]
 radius = 60.0
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ktebk"]
-radius = 1.5
-height = 4.0
+[sub_resource type="BoxShape3D" id="BoxShape3D_n2un6"]
+size = Vector3(2.79, 3.85, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ktebk"]
+size = Vector3(3.095, 3.405, 4)
 
 [node name="Stalker" type="CharacterBody3D" unique_id=315741587 node_paths=PackedStringArray("detection_area", "health", "navigation", "state_machine") groups=["enemy"]]
 collision_layer = 4
@@ -80,8 +83,18 @@ monitoring = false
 monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AttackArea" unique_id=1015577715]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
-shape = SubResource("CapsuleShape3D_ktebk")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 1.7147858)
+shape = SubResource("BoxShape3D_n2un6")
+
+[node name="CloseAttackArea" type="Area3D" parent="." unique_id=1845070860]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CloseAttackArea" unique_id=1100874516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7334247, 2.9092536)
+shape = SubResource("BoxShape3D_ktebk")
 
 [node name="StateMachine" type="Node" parent="." unique_id=1081594041]
 script = ExtResource("4_uyrku")
@@ -101,4 +114,8 @@ metadata/_custom_type_script = "uid://bjhk7q5skhk76"
 
 [node name="ChargeAttack" type="Node" parent="StateMachine" unique_id=2029200464]
 script = ExtResource("7_n2un6")
+metadata/_custom_type_script = "uid://bjhk7q5skhk76"
+
+[node name="CloseAttack" type="Node" parent="StateMachine" unique_id=1260929557]
+script = ExtResource("9_vjjt6")
 metadata/_custom_type_script = "uid://bjhk7q5skhk76"
