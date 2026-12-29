@@ -45,7 +45,7 @@ func get_player_position() -> Vector3:
     return player.global_position
     
 
-## Usada para rotar en direccion de player,default es player, se pue4de cambiar a cualquier Character
+## Usada para rotar en direccion de player,default es player, se puede cambiar a cualquier CharacterBody
 func face_target(delta: float, _player: CharacterBody3D = player, ) -> void:
     if _player == null or not is_instance_valid(_player):
         return

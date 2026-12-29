@@ -5,14 +5,17 @@
 [ext_resource type="Script" uid="uid://d03i4ucdaaxw8" path="res://enemies/controlador/health_component.gd" id="3_1frwl"]
 [ext_resource type="Script" uid="uid://d2a6lufse3ybd" path="res://enemies/controlador/state_machine.gd" id="4_ps37m"]
 [ext_resource type="Script" uid="uid://dkouvqpevbm0a" path="res://enemies/controlador/states/idle.gd" id="5_n2emr"]
+[ext_resource type="Script" uid="uid://dh7ltv5p0juay" path="res://enemies/controlador/states/chase.gd" id="6_1frwl"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_latbv"]
-albedo_color = Color(0.86355853, 0.00079627516, 0.8965154, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jchu6"]
+albedo_color = Color(1, 0.5019608, 1, 1)
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_ktebk"]
-material = SubResource("StandardMaterial3D_latbv")
+[sub_resource type="BoxMesh" id="BoxMesh_bgiap"]
+material = SubResource("StandardMaterial3D_jchu6")
+size = Vector3(4, 4, 4)
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ey2wc"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_1frwl"]
+size = Vector3(4, 4, 4)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ktebk"]
 radius = 50.0
@@ -28,14 +31,14 @@ state_machine = NodePath("StateMachine")
 
 [node name="BaseSkin" type="MeshInstance3D" parent="." unique_id=145164195]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-mesh = SubResource("CapsuleMesh_ktebk")
+mesh = SubResource("BoxMesh_bgiap")
 script = ExtResource("2_n2emr")
-original_material = SubResource("StandardMaterial3D_latbv")
+original_material = SubResource("StandardMaterial3D_jchu6")
 metadata/_custom_type_script = "uid://c1q5ccmi76jgt"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1319870028]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1568736069]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("CapsuleShape3D_ey2wc")
+shape = SubResource("BoxShape3D_1frwl")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1583952437]
 
@@ -47,7 +50,7 @@ collision_mask = 2
 shape = SubResource("SphereShape3D_ktebk")
 
 [node name="HeadTarget" type="Marker3D" parent="." unique_id=443258322]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.90399027, 0.63372517)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.9122043, 0.061615944)
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1343447971]
 script = ExtResource("3_1frwl")
@@ -59,4 +62,8 @@ metadata/_custom_type_script = "uid://dvskwfg0et0df"
 
 [node name="Idle" type="Node" parent="StateMachine" unique_id=1053240974]
 script = ExtResource("5_n2emr")
+metadata/_custom_type_script = "uid://bjhk7q5skhk76"
+
+[node name="Chase" type="Node" parent="StateMachine" unique_id=1870272438]
+script = ExtResource("6_1frwl")
 metadata/_custom_type_script = "uid://bjhk7q5skhk76"

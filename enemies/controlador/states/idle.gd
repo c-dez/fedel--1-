@@ -6,7 +6,8 @@ extends State
 
 
 func process(_delta: float) -> void:
-    if sm.controlador.get_player_position() == Vector3.ZERO:
+    if sm.controlador.player == null or not is_instance_valid(sm.controlador.player):
         return
 
-    # sm.controlador.update_air_movement(_delta)
+    else:
+        change_state_to.emit(self, 'chase')
