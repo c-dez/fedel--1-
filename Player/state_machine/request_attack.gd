@@ -4,6 +4,10 @@ extends Node
 # rock trow
 @export var rock_attack_cost: float = 20
 
+# Componente de gestión de ataques para el jugador.
+# Permite lanzar ataques simples y triples según el estado de la armadura y la carga disponible.
+# Utiliza el sistema de estado (PlayerStateMachine) para verificar el estado de la armadura y lanzar proyectiles.
+
 
 @onready var sm: PlayerStateMachine = get_parent()
 @onready var muzzle: Node3D = owner.get_node('Muzzle')
