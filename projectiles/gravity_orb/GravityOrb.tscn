@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://b1fgmuuupgiyk"]
+
+[ext_resource type="Shader" uid="uid://b8n2xgomku3fe" path="res://projectiles/gravity_orb/GravityOrb.gdshader" id="1_carlo"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_latbv"]
+render_priority = 0
+shader = ExtResource("1_carlo")
+shader_parameter/core_color = Color(0.458903, 0.41501817, 0.64826256, 1)
+shader_parameter/energy_color = Color(0.30066678, 0, 0.82, 1)
+shader_parameter/glow_color = Color(0.011050338, 0.0045798887, 0.023748897, 1)
+shader_parameter/rotation_speed = 1.9
+shader_parameter/swirl_strength = 6.175
+shader_parameter/glow_strength = 9.135
+shader_parameter/pulse_speed = 14.54
+
+[sub_resource type="SphereMesh" id="SphereMesh_ktebk"]
+material = SubResource("ShaderMaterial_latbv")
+radius = 1.0
+height = 2.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3b5d0"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_latbv"]
+material = SubResource("StandardMaterial3D_3b5d0")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_offq6"]
+radius = 1.0
+
+[node name="GravityOrb" type="Area3D" unique_id=1510130603]
+
+[node name="Visual" type="MeshInstance3D" parent="." unique_id=1090133564]
+mesh = SubResource("SphereMesh_ktebk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Visual" unique_id=202266411]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = SubResource("SphereMesh_latbv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2128498411]
+shape = SubResource("SphereShape3D_offq6")
