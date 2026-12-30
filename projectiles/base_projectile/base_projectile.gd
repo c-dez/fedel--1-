@@ -8,7 +8,7 @@ class_name BaseProjectile
 @export var lifetime: float = 5.0
 
 @export_group('physics')
-# @export var use_gravity: bool = true
+@export var use_gravity: bool = true
 @export var gravity_strenght: float = 10.0
 @export var initial_vertical_velocity: float = 0.0
 
@@ -24,7 +24,6 @@ const IMPACT_WAVE: PackedScene = preload('res://projectiles/particles/terrain/gr
 
 func _ready() -> void:
     top_level = true
-    
     body_entered.connect(_on_body_entered)
     area_entered.connect(_on_area_entered)
     get_tree().create_timer(lifetime).timeout.connect(_on_lifetime_timeout)
@@ -34,20 +33,22 @@ func _physics_process(delta: float) -> void:
     if not launched:
         return
 
-    if gravity:
+    if use_gravity:
         velocity.y -= gravity_strenght * delta
 
     global_position += velocity * delta
 
     pass
-
+   
     
 func launch(
     direction: Vector3,
+    _gravity:bool = true,
     source: Node3D = null,
-    speed_override: float = -1.0
+    speed_override: float = -1.0,
 ) -> void:
     shooter = source
+    use_gravity = _gravity
 
     var projectile_speed = speed if speed_override < 0.0 else speed_override
 

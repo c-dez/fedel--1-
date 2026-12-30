@@ -17,6 +17,7 @@ collision_layer = 48
 collision_mask = 15
 script = ExtResource("1_3vtpv")
 lifetime = 2.0
+use_gravity = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1156862499]
 shape = SubResource("SphereShape3D_cxumd")
