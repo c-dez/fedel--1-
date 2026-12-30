@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://u6am372t24vy"]
 
-[ext_resource type="Script" uid="uid://d118lyokjcd2t" path="res://projectiles/fireball/projectil.gd" id="1_sapav"]
-[ext_resource type="Script" uid="uid://c7js66w4h0arf" path="res://projectiles/fireball/velocity_component.gd" id="2_s6qk6"]
+[ext_resource type="Script" uid="uid://d118lyokjcd2t" path="res://projectiles/fireballOLD/projectil.gd" id="1_sapav"]
+[ext_resource type="Script" uid="uid://c7js66w4h0arf" path="res://projectiles/fireballOLD/velocity_component.gd" id="2_s6qk6"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_ktebk"]
 size = Vector3(0.5, 0.5, 0.5)
