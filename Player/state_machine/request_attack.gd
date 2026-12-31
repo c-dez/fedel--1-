@@ -13,8 +13,10 @@ extends Node
 @onready var muzzle: Node3D = owner.get_node('Muzzle')
 # @onready var fireball: PackedScene = preload('res://projectiles/fireball/fireball.tscn')
 @onready var shield_component: Node3D = owner.get_node('ShieldComponent')
-
+#BaseProjectile
 @onready var base: PackedScene = preload('res://projectiles/base_projectile/base_projectile.tscn')
+# GravityOrb
+@onready var orb: PackedScene = preload('res://projectiles/gravity_orb/GravityOrb.tscn')
 
 
 func _process(_delta: float) -> void:
@@ -32,16 +34,21 @@ func try_shoot_attack() -> void:
     
 
 func shoot_attack() -> void:
+    var muzzle_forward := -muzzle.global_transform.basis.z
         # var f: Projectile = fireball.instantiate()
-        var f: BaseProjectile = base.instantiate()
+        # baseProjectile -------
+
+    var f: BaseProjectile = base.instantiate()
         
-        f.collision_layer = 16
-        # f.shooter = self
-        muzzle.add_child(f)
-        f.launch(-muzzle.global_transform.basis.z)
-        f.gravity = 0.
-    
-    
+
+    f.collision_layer = 16
+    muzzle.add_child(f)
+    f.launch(muzzle_forward)
+    f.gravity = 0.
+
+    f.shooter = self
+
+   
 func shoot_triple_attack() -> void:
     print('request attack shoot_triple_attack')
 
@@ -60,14 +67,19 @@ func rock_attack() -> void:
     shield_component.charge -= rock_attack_cost
     print('request attack rock attack')
 
-    var l: BaseProjectile = base.instantiate()
-    var r: BaseProjectile = base.instantiate()
+    # var l: BaseProjectile = base.instantiate()
+    # var r: BaseProjectile = base.instantiate()
+
+    var l: GravityOrb = orb.instantiate()
+    var r: GravityOrb = orb.instantiate()
+
+
     var player_attacks_layer = 16
     l.collision_layer = player_attacks_layer
     r.collision_layer = player_attacks_layer
 
     %L_Muzzle.add_child(l)
     %R_Muzzle.add_child(r)
-    l.launch(-%L_Muzzle.global_transform.basis.z)
-    r.launch(-%R_Muzzle.global_transform.basis.z)
+    l.launch(-%L_Muzzle.global_transform.basis.z, owner)
+    r.launch(-%R_Muzzle.global_transform.basis.z, owner)
     pass
