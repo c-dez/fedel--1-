@@ -3,7 +3,7 @@ class_name GravityOrb
 
 @export_group("Stats")
 @export var damage: int = 10
-@export var speed: float = 12.0
+@export var speed: float = 25.0
 @export var lifetime: float = 8.0
 
 @export_group("Homing")

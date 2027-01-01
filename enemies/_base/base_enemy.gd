@@ -33,7 +33,7 @@ func _ready() -> void:
     
 
 func _physics_process(delta: float) -> void:
-    gravity(delta)
+    # gravity(delta)
     move_and_slide()
 
     pass
