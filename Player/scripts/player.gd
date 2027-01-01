@@ -2,6 +2,8 @@ extends CharacterBody3D
 class_name Player
 
 
+signal gravity_pulled
+
 
 @export_category('camera_sens')
 @export var mouse_sens: float = .2
@@ -38,6 +40,11 @@ func _process(_delta: float) -> void:
 
 func _physics_process(_delta: float) -> void:
     move_and_slide()
+
+## forza a player a entrar a un state especial, como al ser golpeado por alguna habilidad enemiga
+func enter_special_state()->void:
+    gravity_pulled.emit()
+    pass
 
 
 func gravity(delta: float) -> void:

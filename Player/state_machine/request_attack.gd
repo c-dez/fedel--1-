@@ -41,13 +41,15 @@ func shoot_attack() -> void:
     var f: BaseProjectile = base.instantiate()
         
 
-    f.collision_layer = 16
-    muzzle.add_child(f)
-    f.launch(muzzle_forward)
-    f.gravity = 0.
+    # f.collision_layer = 16
+    # muzzle.add_child(f)
+    # f.launch(muzzle_forward)
+    # f.gravity = 0.
 
-    f.shooter = self
-
+    # f.shooter = self
+    var o = orb.instantiate()
+    muzzle.add_child(o)
+    o.launch(muzzle_forward, owner)
    
 func shoot_triple_attack() -> void:
     print('request attack shoot_triple_attack')

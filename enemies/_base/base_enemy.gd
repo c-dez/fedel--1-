@@ -1,6 +1,8 @@
 extends CharacterBody3D
 class_name BaseEnemyBody
 
+signal gravity_pulled(value)
+
 @export_group('basic stats')
 @export var move_speed: float = 3.0
 @export var max_health: float = 100.0
@@ -34,6 +36,10 @@ func _physics_process(delta: float) -> void:
     gravity(delta)
     move_and_slide()
 
+    pass
+## forza a player a entrar a un state especial, como al ser golpeado por alguna habilidad enemiga
+func enter_special_state(pulled_towards)->void:
+    gravity_pulled.emit(pulled_towards)
     pass
 
 
