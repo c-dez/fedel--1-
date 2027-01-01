@@ -15,20 +15,6 @@ var shooter: Node3D = null
 var target: Node3D = null
 var launched := false
 var homing_timer := 0.0
-# #----
-# @export_group('Gravity Pull')
-# @export var pull_duration := .08
-# @export var pull_speed := 12.
-# #------
-# @export_group('gravity Launch')
-# @export var launch_force := 18.
-# @export var launch_up_force := 7.
-
-# var affected_body: CharacterBody3D = null
-# var effect_active := false
-# var effect_timer := 0.
-# var controlador: Node3D = null
-#-----
 
 
 func _ready() -> void:
@@ -55,10 +41,6 @@ func launch(
 
 
 func _physics_process(delta: float) -> void:
-    # if effect_active:
-    #     apply_gravity_pull(delta)
-    #     return
-
     if not launched:
         return
 
@@ -80,42 +62,6 @@ func _physics_process(delta: float) -> void:
 
     global_position += velocity * delta
 
-
-# func apply_gravity_pull(delta: float) -> void:
-#     if not is_instance_valid(affected_body):
-#         queue_free()
-#         return
-
-#     effect_timer -= delta
-
-#     var direction := (
-#         global_position - affected_body.global_position
-#     ).normalized()
-
-#     affected_body.velocity = direction * pull_speed
-#     affected_body.move_and_slide()
-
-#     if effect_timer <= 0.:
-#         launch_player()
-
-        
-# func launch_player() -> void:
-#     effect_active = false
-
-#     if not is_instance_valid(affected_body):
-#         queue_free()
-#         return
-
-#     var direction := (
-#         affected_body.global_position - global_position
-#     ).normalized()
-
-#     affected_body.velocity = (
-#         direction * launch_force + Vector3.UP * launch_up_force
-#     )
-
-#     queue_free()
-
     
 func _on_body_entered(body: Node3D) -> void:
     if body == shooter:
@@ -125,10 +71,7 @@ func _on_body_entered(body: Node3D) -> void:
         body.health.take_damage(damage)
         body.enter_special_state()
 
-        # affected_body = body
-        # effect_active = true
-        # effect_timer = pull_duration
-
+        
         # launched = false
         queue_free()
         return
@@ -141,9 +84,7 @@ func _on_body_entered(body: Node3D) -> void:
 
     if body.is_in_group("enemy"):
         body.health.take_damage(damage)
-        # affected_body = body
-        # effect_active = true
-        # effect_timer = pull_duration
+        
 
         # launched = false
         if body.has_method('enter_special_state'):
