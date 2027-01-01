@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://dpb4d286x1k1m" path="res://Player/state_machine/states/shield_control.gd" id="10_pisgm"]
 [ext_resource type="Script" uid="uid://n6gjy27jfg4w" path="res://Player/state_machine/states/recovery.gd" id="11_apopc"]
 [ext_resource type="Script" uid="uid://fy8ptwo2glma" path="res://Player/state_machine/states/dodge.gd" id="12_5htga"]
-[ext_resource type="Script" uid="uid://b6dp3jdso58lp" path="res://Player/state_machine/states/special_states/gravity_pull.gd" id="12_hshwv"]
+[ext_resource type="Script" uid="uid://br4wytggs84ft" path="res://state_machine/special_states/gravity_pull_state.gd" id="12_hshwv"]
 [ext_resource type="Script" uid="uid://ce01rpse07v35" path="res://Player/state_machine/states/on_air.gd" id="12_lfmf2"]
 [ext_resource type="Script" uid="uid://cjc2wuocwvwkw" path="res://Player/ui/player_ui.gd" id="14_dkpta"]
 [ext_resource type="PackedScene" uid="uid://c4p8oj350xpta" path="res://Player/camera/fp_camera/fp_camera.tscn" id="14_gu6f8"]
