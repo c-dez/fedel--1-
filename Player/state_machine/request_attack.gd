@@ -35,7 +35,6 @@ func try_shoot_attack() -> void:
 
 func shoot_attack() -> void:
     var muzzle_forward := -muzzle.global_transform.basis.z
-        # var f: Projectile = fireball.instantiate()
         # baseProjectile -------
 
     var f: BaseProjectile = base.instantiate()

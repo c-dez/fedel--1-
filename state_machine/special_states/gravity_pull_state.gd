@@ -11,12 +11,17 @@ var pulled_towards := Vector3.ZERO
 
 @onready var sm: StateMachine = get_parent()
 
+
 func _ready() -> void:
     await owner.ready
     sm.owner.gravity_pulled.connect(_on_gravity_pulled)
 
+
 func enter() -> void:
-    print(pulled_towards)
+
+    # print(pulled_towards)
+    pass
+
 
 func physics_process(_delta: float) -> void:
     var direction: Vector3 = pulled_towards - sm.owner.global_position
