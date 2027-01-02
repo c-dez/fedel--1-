@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bggexf1qgsx"]
+
+[ext_resource type="PackedScene" uid="uid://crjmlr54iwas6" path="res://projectiles/crystal_shard/aguja_cristal.glb" id="1_qfx2n"]
+[ext_resource type="Shader" uid="uid://7c7mfxx8bmpy" path="res://projectiles/crystal_shard/CrystalShard.gdshader" id="2_xyrs2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c7kfy"]
+render_priority = 0
+shader = ExtResource("2_xyrs2")
+shader_parameter/core_color = Color(0.45089513, 0.0002001758, 0.47241235, 1)
+shader_parameter/edge_color = Color(0.76152754, 0.3118515, 0.6728308, 1)
+shader_parameter/fresnel_power = 2.5
+shader_parameter/edge_strength = 2.0
+shader_parameter/core_strength = 1.5
+
+[node name="aguja_cristal" unique_id=883965079 instance=ExtResource("1_qfx2n")]
+
+[node name="Circle" parent="." index="0" unique_id=1767371101]
+surface_material_override/0 = SubResource("ShaderMaterial_c7kfy")

@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dd5071ym0oxjl"]
+
+[ext_resource type="Shader" uid="uid://7c7mfxx8bmpy" path="res://projectiles/crystal_shard/CrystalShard.gdshader" id="1_0tr5b"]
+[ext_resource type="PackedScene" uid="uid://bggexf1qgsx" path="res://projectiles/crystal_shard/aguja_cristal.tscn" id="1_5sq7a"]
+[ext_resource type="Script" uid="uid://sr4aw0xgesca" path="res://projectiles/crystal_shard/crystal_shard.gd" id="1_b3do3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b3do3"]
+render_priority = 0
+shader = ExtResource("1_0tr5b")
+shader_parameter/core_color = Color(1, 0.95, 1, 1)
+shader_parameter/edge_color = Color(1, 0, 0.65, 1)
+shader_parameter/fresnel_power = -0.825
+shader_parameter/edge_strength = 0.34
+shader_parameter/core_strength = 0.43
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_b3do3"]
+radius = 0.15
+height = 0.7
+
+[node name="CrystalShard" type="Area3D" unique_id=1850091775]
+collision_layer = 16
+collision_mask = 13
+script = ExtResource("1_b3do3")
+speed = 50.0
+metadata/_custom_type_script = "uid://c5bixd12tkbs1"
+
+[node name="aguja_cristal" parent="." unique_id=883965079 instance=ExtResource("1_5sq7a")]
+transform = Transform3D(0.305, 0, 0, 0, 0.305, 0, 0, 0, 0.305, 0, 0, 0)
+
+[node name="Circle" parent="aguja_cristal" index="0" unique_id=1767371101]
+surface_material_override/0 = SubResource("ShaderMaterial_b3do3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=680566724]
+transform = Transform3D(0.9809502, -0.18824649, -0.047959223, -0.046146728, 0.014001735, -0.9988366, 0.18869899, 0.982022, 0.0050480426, 0, 0, -0.001080215)
+shape = SubResource("CapsuleShape3D_b3do3")
+
+[editable path="aguja_cristal"]

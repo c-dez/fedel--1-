@@ -8,7 +8,7 @@ class_name BaseProjectile
 @export var lifetime: float = 5.0
 
 @export_group('physics')
-@export var use_gravity: bool = true
+var use_gravity: bool = true
 @export var gravity_strenght: float = 10.0
 @export var initial_vertical_velocity: float = 0.0
 

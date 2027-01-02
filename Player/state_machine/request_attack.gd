@@ -17,6 +17,7 @@ extends Node
 @onready var base: PackedScene = preload('res://projectiles/base_projectile/base_projectile.tscn')
 # GravityOrb
 @onready var orb: PackedScene = preload('res://projectiles/gravity_orb/GravityOrb.tscn')
+@onready var aguja:PackedScene = preload('res://projectiles/crystal_shard/CrystalShard.tscn')
 
 
 func _process(_delta: float) -> void:
@@ -46,9 +47,9 @@ func shoot_attack() -> void:
     # f.gravity = 0.
 
     # f.shooter = self
-    var o = orb.instantiate()
+    var o :BaseProjectile= aguja.instantiate()
     muzzle.add_child(o)
-    o.launch(muzzle_forward, owner)
+    o.launch(muzzle_forward,false,owner)
    
 func shoot_triple_attack() -> void:
     print('request attack shoot_triple_attack')
