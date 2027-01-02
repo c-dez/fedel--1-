@@ -1,7 +1,8 @@
 extends RayCast3D
 class_name ShootController
 
-
+signal ammo_changed(_current_ammo:int)
+# TODO: mostrar ammo en UI
 @export var magazine_capacity: int = 15
 @export var fire_rate: float = .5
 @export var reload_time: float = 1.5
@@ -40,7 +41,7 @@ func try_shoot() -> bool:
         return false
 
     current_ammo -= 1
-
+    ammo_changed.emit(current_ammo)
     can_shoot = false
     get_tree().create_timer(fire_rate).timeout.connect(
         func():
@@ -60,6 +61,7 @@ func reload() -> void:
     await get_tree().create_timer(reload_time).timeout
 
     current_ammo = magazine_capacity
+    ammo_changed.emit(current_ammo)
     is_reloading = false
     can_shoot = true
 
