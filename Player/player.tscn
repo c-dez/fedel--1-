@@ -22,7 +22,7 @@
 [ext_resource type="Script" uid="uid://cp6ivpxea2sr0" path="res://Player/ui/damage_flash.gd" id="17_7emwf"]
 [ext_resource type="Script" uid="uid://gvlbpthllfqc" path="res://Player/overcharge_rig/overcharge_rig.gd" id="18_b1ygp"]
 [ext_resource type="Script" uid="uid://chujfaxkmp1qp" path="res://components/health/health.gd" id="19_o28un"]
-[ext_resource type="Script" uid="uid://bnydfpx2bbc2l" path="res://Player/shoot_ray.gd" id="23_gpjlu"]
+[ext_resource type="Script" uid="uid://bnydfpx2bbc2l" path="res://Player/shoot_controller.gd" id="23_gpjlu"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hvfyp"]
 
@@ -149,7 +149,7 @@ metadata/_custom_type_script = "uid://bjhk7q5skhk76"
 
 [node name="Muzzle" type="Node3D" parent="." unique_id=1474674402]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.69493866, 1.157547, -0.4307356)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02342987, 1.1492157, -0.33051395)
 script = ExtResource("16_lfmf2")
 
 [node name="TargetComponent" parent="." unique_id=1477546706 instance=ExtResource("16_pisgm")]
@@ -295,7 +295,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6608887)
 script = ExtResource("19_o28un")
 metadata/_custom_type_script = "uid://chujfaxkmp1qp"
 
-[node name="ShootRay" type="RayCast3D" parent="." unique_id=1746249120]
+[node name="ShootController" type="RayCast3D" parent="." unique_id=1746249120]
 target_position = Vector3(0, 0, -100)
 collision_mask = 5
 script = ExtResource("23_gpjlu")
+magazine_capacity = 15
+fire_rate = 0.5

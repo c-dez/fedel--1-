@@ -19,9 +19,11 @@ extends Node
 @onready var orb: PackedScene = preload('res://projectiles/gravity_orb/GravityOrb.tscn')
 @onready var aguja:PackedScene = preload('res://projectiles/crystal_shard/CrystalShard.tscn')
 
+@onready var shoot_controller:ShootController = owner.get_node('ShootController')
+
 
 func _process(_delta: float) -> void:
-    if Input.is_action_just_pressed('lmb'):
+    if Input.is_action_pressed('lmb'):
         try_shoot_attack()
 
     if Input.is_action_just_pressed('rmb'):
@@ -36,21 +38,13 @@ func try_shoot_attack() -> void:
 
 func shoot_attack() -> void:
     var muzzle_forward := -muzzle.global_transform.basis.z
-        # baseProjectile -------
-
-    var f: BaseProjectile = base.instantiate()
-        
-
-    # f.collision_layer = 16
-    # muzzle.add_child(f)
-    # f.launch(muzzle_forward)
-    # f.gravity = 0.
-
-    # f.shooter = self
-    var o :BaseProjectile= aguja.instantiate()
-    muzzle.add_child(o)
-    o.launch(muzzle_forward,false,owner)
+    # var f: BaseProjectile = base.instantiate()
+    if shoot_controller.try_shoot():
+        var o :BaseProjectile= aguja.instantiate()
+        muzzle.add_child(o)
+        o.launch(muzzle_forward,false,owner,100)
    
+
 func shoot_triple_attack() -> void:
     print('request attack shoot_triple_attack')
 
